@@ -1,0 +1,2167 @@
+=== Lightroom pid=59708 started=2026-12-06 12:55:08 monitor attached 12:55:10 ===
+
+##### SNAPSHOT 20261206-125521  uptime_min=0.2  cores_last_10s=0.92  private_gb=0.9
+--- thread states
+pid=59708 samples=200 over 6 s threads=189
+total user cores=0.3 kernel cores=0.35 ctx_switches_per_s=7662
+
+  Tid UserCore KernCore CsPerSec Pri States                                                                            
+  --- -------- -------- -------- --- ------                                                                            
+45356    0.153    0.327     7402   9 Running:50% WrResource:19% DelayExec:17% Executive:12% Standby:3% DeferredReady:1%
+54676    0.127    0.013       71   9 WrAlertByThreadId:85% Running:14% WrPageIn:2%                                     
+63400    0.005        0       10   9 WrAlertByThreadId:100% Running:1%                                                 
+62708    0.003        0       11   9 WrAlertByThreadId:100%                                                            
+57516    0.003        0       10   9 WrAlertByThreadId:100%                                                            
+56132    0.003        0       13   9 WrAlertByThreadId:100%                                                            
+52284        0    0.003        8   9 WrQueue:100% Running:1%                                                           
+46324    0.003        0        1   8 WrQueue:100%                                                                      
+16156        0    0.003       14   8 WrQueue:100% Running:1%                                                           
+15292        0        0        0   9 WrQueue:100%                                                                      
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     70.11%  avg threads in state: 122.33
+WrQueue               22.33%  avg threads in state: 38.97
+UserRequest            5.73%  avg threads in state: 10.00
+DelayExec              0.67%  avg threads in state: 1.18
+WrUserRequest          0.57%  avg threads in state: 1.00
+Running                0.38%  avg threads in state: 0.66
+WrResource             0.11%  avg threads in state: 0.20
+Executive              0.07%  avg threads in state: 0.12
+Standby                0.01%  avg threads in state: 0.03
+WrPageIn               0.01%  avg threads in state: 0.02
+DeferredReady          0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 45356=1391 56132=16 54676=16 16156=16 32056=0 64556=0 11892=0 64956=0 53444=0 65748=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  200  ntdll.dll!NtWaitForAlertByThreadId
+   25  ntdll.dll!NtWaitForWorkViaWorkerFactory
+    6  win32u.dll!NtUserSetWindowPos
+    6  win32u.dll!NtUserCreateWindowEx
+    3  win32u.dll!NtUserInvalidateRect
+    2  win32u.dll!NtUserMessageCall
+    1  AgKernel.dll!luaopen_table
+    1  ntdll.dll!RtlpHpLfhSlotAllocate
+    1  win32u.dll!NtUserIsNonClientDpiScalingEnabled
+    1  win32u.dll!NtUserShowWindow
+--- system-frame prefix (lock / wait type)
+  150  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlWaitOnAddress < KERNELBASE.dll!WaitOnAddress
+   50  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   25  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+    6  win32u.dll!NtUserSetWindowPos
+    6  win32u.dll!NtUserCreateWindowEx < USER32.dll!CreateWindowExW < USER32.dll!CreateWindowExW < USER32.dll!CreateWindowExW
+    3  win32u.dll!NtUserInvalidateRect
+    2  
+    1  ntdll.dll!RtlpHpLfhSlotAllocate
+--- first 3 non-system frames (who asked for the lock)
+  150  adobe_c2pa.dll!cimpl_free+0x7f7490 < adobe_c2pa.dll!cimpl_free+0x4b3ee0 < adobe_c2pa.dll!cimpl_free+0x4bb42d
+   50  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   26  
+    3  mfc140u.dll+0x29359a < mfc140u.dll+0x28b5f6 < mfc140u.dll+0x28b733
+    2  mfc140u.dll+0x29359a < mfc140u.dll+0x28b5f6 < mfc140u.dll+0x28b4e7
+    2  ui.dll!AgViewWinPanelHost::GetAlwaysShowBars+0x2171 < mfc140u.dll+0x28d8ba < mfc140u.dll+0x28d17a
+    2  COMCTL32.dll!TaskDialogIndirect+0xba5a < COMCTL32.dll!TaskDialogIndirect+0xb032 < mfc140u.dll+0x28bbe4
+    1  ?+0x18 < ?+0x725c4 < ?+0x160d8f790
+    1  ui.dll!AgView_Win_setWindowPos+0x72 < ui.dll!AgView_Win_applyLayout_L+0x1a7 < ui.dll!StTemporaryReference::operator=+0x9c9
+    1  ui.dll!AgViewWinAccordionView::PackSections+0x18b < ui.dll!AgViewWinAccordionView::AppendSection+0x175 < ui.dll!AgViewWinEditText::OnToolHitTest+0x258c
+    1  ui.dll!registerAgViewWinControls+0x9677 < AgKernel.dll!lua_getstack+0xcba < AgKernel.dll!luaopen_table+0x3b44
+    1  ui.dll!AgBlobStream::Release+0x2b309 < mfc140u.dll+0x28d424 < mfc140u.dll+0x28d199
+    1  COMCTL32.dll!CCSetScrollInfo+0x145a < COMCTL32.dll!DrawScrollBar+0x8b < UxTheme.dll!Ordinal139+0x2eb7
+    1  AgKernel.dll!luaopen_table+0x4245 < ?+0x1 < ?+0x370df478
+--- module chain, top to bottom (collapsed)
+  150  ntdll.dll < KERNELBASE.dll < adobe_c2pa.dll < KERNEL32.DLL < ntdll.dll
+   50  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   25  ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  win32u.dll < USER32.dll < mfc140u.dll < ui.dll < AgKernel.dll < ui.dll < AgKernel.dll < substrate.dll < Lightroom.exe
+    3  win32u.dll < ui.dll < AgKernel.dll < ui.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe
+    1  win32u.dll < ui.dll < AgKernel.dll < ui.dll < mfc140u.dll < USER32.dll < UxTheme.dll < USER32.dll < mfc140u.dll
+    1  win32u.dll < COMCTL32.dll < UxTheme.dll < USER32.dll < COMCTL32.dll < USER32.dll < UxTheme.dll < USER32.dll < COMCTL32.dll
+    1  win32u.dll < COMCTL32.dll < USER32.dll < mfc140u.dll < USER32.dll < ntdll.dll < win32u.dll < USER32.dll < mfc140u.dll
+    1  AgKernel.dll < ? < AgKernel.dll < ui.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe
+    1  win32u.dll < ui.dll < mfc140u.dll < USER32.dll < UxTheme.dll < USER32.dll < mfc140u.dll < ? < Lightroom.exe
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=90% real_work=10%
+--- memory layout
+scan_ms=56 allocations=1453
+private: allocations=894 reserve_GB=69.8 commit_GB=1 commit_runs=5657
+mapped : allocations=316 commit_GB=8.5
+image  : allocations=243
+--- private allocations by reserve size
+<64KB                        n=     74  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      74  avg_runs/alloc=   1.0
+64KB-1MB                     n=     47  reserve_GB=   0.01  commit_GB=   0.01  commit_runs=      46  avg_runs/alloc=   1.0
+1-2MB                        n=    175  reserve_GB=   0.17  commit_GB=   0.01  commit_runs=     175  avg_runs/alloc=   1.0
+2-16MB                       n=    580  reserve_GB=   1.15  commit_GB=   0.88  commit_runs=    5287  avg_runs/alloc=   9.1
+16-17MB (heap segment size)  n=      6  reserve_GB=   0.09  commit_GB=   0.05  commit_runs=      24  avg_runs/alloc=   4.0
+17-64MB                      n=      5  reserve_GB=   0.16  commit_GB=   0.04  commit_runs=       6  avg_runs/alloc=   1.2
+64-256MB                     n=      2  reserve_GB=   0.19  commit_GB=   0.00  commit_runs=       2  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      43  avg_runs/alloc=   8.6
+--- most common exact reserve sizes (private)
+    576 x      2,048 KB   commit_GB=0.86
+    174 x      1,024 KB   commit_GB=0.01
+     42 x          4 KB   commit_GB=0.00
+     21 x         36 KB   commit_GB=0.00
+     19 x        320 KB   commit_GB=0.00
+     10 x        312 KB   commit_GB=0.00
+     10 x         64 KB   commit_GB=0.00
+      6 x     16,384 KB   commit_GB=0.05
+
+##### SNAPSHOT 20261206-125825  uptime_min=3.3  cores_last_10s=0.10  private_gb=5.1
+idle (under 0.5 cores): thread and stack sampling skipped
+
+##### SNAPSHOT 20261206-130127  uptime_min=6.3  cores_last_10s=5.63  private_gb=41.4
+--- thread states
+pid=59708 samples=185 over 6 s threads=250
+total user cores=4.76 kernel cores=0.47 ctx_switches_per_s=6716
+
+  Tid UserCore KernCore CsPerSec Pri States                                                                                                        
+  --- -------- -------- -------- --- ------                                                                                                        
+68544    0.856    0.086      535   7 Running:96% WrAlertByThreadId:3% Standby:1%                                                                   
+51896    0.773     0.06      489  10 Running:83% WrQueue:14% WrAlertByThreadId:3%                                                                  
+ 3956    0.775    0.041      526  10 Running:83% WrQueue:14% WrAlertByThreadId:3% Standby:1%                                                       
+15292    0.775    0.039      533  10 Running:83% WrQueue:14% WrAlertByThreadId:3%                                                                  
+45616    0.762    0.049      511  11 Running:84% WrQueue:14% WrAlertByThreadId:2%                                                                  
+45356    0.218    0.127     3282  12 UserRequest:45% Running:36% WrResource:11% Executive:4% WrUserRequest:1% DeferredReady:1% WrAlertByThreadId:1%
+68572    0.117    0.018       88  11 WrQueue:88% Running:12% Ready:1%                                                                              
+20760    0.119     0.01       74  11 WrQueue:88% Running:12%                                                                                       
+64060    0.041    0.005       63  11 WrQueue:98% Running:2% WrAlertByThreadId:1%                                                                   
+25464    0.041    0.003       58  11 WrQueue:98% Running:2% WrAlertByThreadId:1%                                                                   
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     68.71%  avg threads in state: 171.77
+WrQueue               22.06%  avg threads in state: 55.15
+UserRequest            6.18%  avg threads in state: 15.45
+Running                2.05%  avg threads in state: 5.11
+WrUserRequest          0.80%  avg threads in state: 2.01
+DelayExec              0.12%  avg threads in state: 0.30
+WrResource             0.05%  avg threads in state: 0.11
+Executive              0.02%  avg threads in state: 0.06
+DeferredReady          0.00%  avg threads in state: 0.01
+Standby                0.00%  avg threads in state: 0.01
+Ready                  0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 68544=1844 3956=1672 51896=1672 45616=1625 62336=1000 45356=594 15292=578 17808=0 28624=0 69060=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   78  ntdll.dll!NtWaitForAlertByThreadId
+   42  CameraRaw.dll!CWinHDCScope::GetDC
+   25  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   25  VCRUNTIME140.dll!memmove
+   14  ntdll.dll!NtAllocateVirtualMemoryEx
+   11  CameraRaw.dll!AgRedeye_load
+   10  ntdll.dll!NtFreeVirtualMemory
+    8  CameraRaw.dll!CreateObject
+    4  win32u.dll!NtUserGetMessage
+    3  win32u.dll!NtUserSetWindowPos
+--- system-frame prefix (lock / wait type)
+   75  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   67  
+   25  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   20  VCRUNTIME140.dll!memmove
+   11  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    9  ntdll.dll!NtFreeVirtualMemory
+    4  win32u.dll!NtUserGetMessage < USER32.dll!GetMessageW
+    4  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+--- first 3 non-system frames (who asked for the lock)
+   75  amdxx64.dll+0xa8204 < amdxx64.dll+0xa84af < amdxx64.dll!boost::serialization::singleton<std::set<boost::serialization::void_cast_detail::void_caster const * __ptr64,boost::seri+0x30757
+   30  
+    4  mfc140u.dll+0x273b07 < Lightroom.exe!GetAppInstance+0x119a < mfc140u.dll+0x274406
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x24a324 < CameraRaw.dll!CWinHDCScope::GetDC+0x408bdd < CameraRaw.dll!CWinHDCScope::GetDC+0x4078eb
+    2  CameraRaw.dll!CreateObject+0xe45c4 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  ?+0x1fe
+    2  CameraRaw.dll!CreateObject+0xe45d8 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!CreateObject+0x116a0c
+    2  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+    2  COMCTL32.dll!TaskDialogIndirect+0xba5a < COMCTL32.dll!TaskDialogIndirect+0xb107 < COMCTL32.dll!TaskDialog+0x16181
+    2  CameraRaw.dll!AgRedeye_load+0xa8791b < CameraRaw.dll!AgRedeye_load+0xe8acd9 < CameraRaw.dll!AgRedeye_load+0xa1a0da
+    2  ?+0x207
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x240a15 < CameraRaw.dll!CWinHDCScope::GetDC+0x240525 < CameraRaw.dll!CWinHDCScope::GetDC+0x247f7f
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x24a34a < CameraRaw.dll!CWinHDCScope::GetDC+0x408bdd < CameraRaw.dll!CWinHDCScope::GetDC+0x407d0f
+    2  CameraRaw.dll!CreateObject+0xe45ec < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+--- module chain, top to bottom (collapsed)
+   75  ntdll.dll < KERNELBASE.dll < amdxx64.dll < KERNEL32.DLL < ntdll.dll
+   30  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   25  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   23  ntdll.dll < ?
+   13  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   12  CameraRaw.dll < ?
+   10  CameraRaw.dll
+    6  CameraRaw.dll < AgKernel.dll
+    4  win32u.dll < USER32.dll < mfc140u.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    3  win32u.dll < ?
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=1% other_wait=42% real_work=57%
+--- memory layout
+scan_ms=1849 allocations=28761
+private: allocations=28085 reserve_GB=123.4 commit_GB=47 commit_runs=72741
+mapped : allocations=409 commit_GB=11.6
+image  : allocations=267
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    239  reserve_GB=   0.23  commit_GB=   0.02  commit_runs=     239  avg_runs/alloc=   1.0
+2-16MB                       n=  27649  reserve_GB=  54.07  commit_GB=  46.23  commit_runs=   72176  avg_runs/alloc=   2.6
+16-17MB (heap segment size)  n=     21  reserve_GB=   0.33  commit_GB=   0.28  commit_runs=     109  avg_runs/alloc=   5.2
+17-64MB                      n=     14  reserve_GB=   0.40  commit_GB=   0.33  commit_runs=      15  avg_runs/alloc=   1.1
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      46  avg_runs/alloc=   9.2
+--- most common exact reserve sizes (private)
+  27637 x      2,048 KB   commit_GB=46.16
+    236 x      1,024 KB   commit_GB=0.01
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     21 x     16,384 KB   commit_GB=0.28
+     12 x         64 KB   commit_GB=0.00
+     10 x        312 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-130434  uptime_min=9.4  cores_last_10s=4.59  private_gb=87.7
+--- thread states
+pid=59708 samples=190 over 6 s threads=278
+total user cores=4.27 kernel cores=0.09 ctx_switches_per_s=4372
+
+  Tid UserCore KernCore CsPerSec Pri States                                                                   
+  --- -------- -------- -------- --- ------                                                                   
+63836    0.966    0.018      355   9 Running:99% WrAlertByThreadId:1%                                         
+20760    0.688    0.003      319  10 Running:68% WrQueue:32% WrAlertByThreadId:1%                             
+ 5184    0.686        0      318  11 Running:68% WrQueue:31% WrAlertByThreadId:1%                             
+ 8044     0.68        0      324  10 Running:66% WrQueue:33% WrAlertByThreadId:2%                             
+25464    0.673        0      307  10 Running:67% WrQueue:33% WrAlertByThreadId:1%                             
+45356    0.158    0.068     2423  12 UserRequest:68% Running:26% WrResource:4% Standby:2% WrAlertByThreadId:1%
+ 9524    0.034    0.003       19  11 WrQueue:98% Running:2% Standby:1%                                        
+15244    0.036        0       19  11 WrQueue:98% Running:2%                                                   
+42936    0.036        0       25  11 WrQueue:98% Running:2%                                                   
+56780    0.036        0       27  11 WrQueue:98% Running:2%                                                   
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     61.87%  avg threads in state: 172.00
+WrQueue               19.09%  avg threads in state: 53.06
+UserRequest           16.79%  avg threads in state: 46.68
+Running                1.51%  avg threads in state: 4.19
+WrUserRequest          0.72%  avg threads in state: 2.00
+WrResource             0.02%  avg threads in state: 0.04
+Standby                0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 63836=1984 8044=1688 5184=1359 25464=1312 20760=1016 69008=703 45356=422 54676=172 58120=31 63400=16
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   75  ntdll.dll!NtWaitForAlertByThreadId
+   58  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   31  CameraRaw.dll!CreateObject
+   20  VCRUNTIME140.dll!memmove
+   16  CameraRaw.dll!zip_stat_index
+   13  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   11  CameraRaw.dll!AgRedeye_load
+    8  CameraRaw.dll!CWinHDCScope::GetDC
+    6  win32u.dll!NtUserTrackPopupMenuEx
+    2  ucrtbase.dll!atan2f
+--- system-frame prefix (lock / wait type)
+   75  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   68  
+   58  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   20  VCRUNTIME140.dll!memmove
+   13  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+    6  win32u.dll!NtUserTrackPopupMenuEx
+    2  ucrtbase.dll!atan2f
+    1  win32u.dll!NtGdiEndGdiRendering
+--- first 3 non-system frames (who asked for the lock)
+   75  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   59  
+   13  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+   11  CameraRaw.dll!CreateObject+0x8d88e < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    6  ui.dll!AgMenu_popUpContextMenuL+0x34b < AgKernel.dll!lua_getstack+0xcba < AgKernel.dll!luaopen_table+0x3b44
+    3  CameraRaw.dll!zip_stat_index+0x4d9b4 < CameraRaw.dll!zip_stat_init+0x61836 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    3  CameraRaw.dll!CreateObject+0x8d885 < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    3  CameraRaw.dll!AgRedeye_load+0x69ce82 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!CreateObject+0x8d88a < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    2  CameraRaw.dll!CreateObject+0x8d7f6 < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x4c4f9 < CameraRaw.dll!CreateObject+0x113c2c < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!CreateObject+0xe408c < CameraRaw.dll!CreateObject+0x113c2c < CameraRaw.dll!CreateObject+0x116a0c
+    2  CameraRaw.dll!zip_stat_index+0x4d29f < CameraRaw.dll!zip_stat_index+0x4dd21 < CameraRaw.dll!zip_stat_init+0x61836
+    2  CameraRaw.dll!zip_stat_index+0x4d3b9 < CameraRaw.dll!zip_stat_index+0x4dd21 < CameraRaw.dll!zip_stat_init+0x61836
+--- module chain, top to bottom (collapsed)
+   74  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   58  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   40  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   16  CameraRaw.dll < AgKernel.dll
+   13  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    6  CameraRaw.dll < ?
+    6  win32u.dll < ui.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    4  CameraRaw.dll
+    3  VCRUNTIME140.dll < ? < CameraRaw.dll
+    3  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=58% real_work=42%
+--- memory layout
+scan_ms=2161 allocations=51416
+private: allocations=50724 reserve_GB=168 commit_GB=85.6 commit_runs=120215
+mapped : allocations=425 commit_GB=11.8
+image  : allocations=267
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    267  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     267  avg_runs/alloc=   1.0
+2-16MB                       n=  50238  reserve_GB=  98.26  commit_GB=  84.50  commit_runs=  119495  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=     41  reserve_GB=   0.64  commit_GB=   0.56  commit_runs=     232  avg_runs/alloc=   5.7
+17-64MB                      n=     13  reserve_GB=   0.40  commit_GB=   0.31  commit_runs=      14  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      48  avg_runs/alloc=   9.6
+--- most common exact reserve sizes (private)
+  50216 x      2,048 KB   commit_GB=84.35
+    264 x      1,024 KB   commit_GB=0.02
+     42 x          4 KB   commit_GB=0.00
+     41 x     16,384 KB   commit_GB=0.56
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     12 x         64 KB   commit_GB=0.00
+     10 x        312 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-130736  uptime_min=12.5  cores_last_10s=2.63  private_gb=108.4
+--- thread states
+pid=59708 samples=151 over 6 s threads=288
+total user cores=3.32 kernel cores=0.48 ctx_switches_per_s=15046
+
+  Tid UserCore KernCore CsPerSec Pri States                                                                             
+  --- -------- -------- -------- --- ------                                                                             
+63836    0.666     0.01     2248  10 Running:62% WrAlertByThreadId:38% Standby:1%                                       
+67540    0.543    0.055       90  10 Running:58% WrAlertByThreadId:42%                                                  
+43580    0.458    0.005     2205  11 Running:46% WrAlertByThreadId:36% WrQueue:17% Standby:1%                           
+30976     0.45    0.013     2207  11 Running:50% WrAlertByThreadId:32% WrQueue:17%                                      
+23428    0.455    0.008     2197  11 Running:50% WrAlertByThreadId:31% WrQueue:18% Standby:1%                           
+23376     0.45    0.003     2210  11 Running:50% WrAlertByThreadId:30% WrQueue:18% Standby:1%                           
+63940    0.021    0.325     2129  11 WrAlertByThreadId:59% Running:40% Standby:1%                                       
+45356    0.198    0.062     1650  12 UserRequest:64% Running:28% WrResource:5% Standby:3% WrPushLock:1% DeferredReady:1%
+50096    0.036    0.003       13  11 WrAlertByThreadId:96% Running:4%                                                   
+44684     0.01        0       23   7 WrAlertByThreadId:81% DelayExec:17% Running:1%                                     
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     59.82%  avg threads in state: 172.28
+WrQueue               21.42%  avg threads in state: 61.68
+UserRequest           16.54%  avg threads in state: 47.64
+Running                1.36%  avg threads in state: 3.93
+WrUserRequest          0.69%  avg threads in state: 2.00
+DelayExec              0.12%  avg threads in state: 0.35
+Standby                0.02%  avg threads in state: 0.07
+WrResource             0.02%  avg threads in state: 0.05
+WrPushLock             0.00%  avg threads in state: 0.01
+DeferredReady          0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 63836=1922 45356=453 23428=438 30976=297 43580=281 23376=125 68544=16 44684=16 8932=0 69172=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  101  ntdll.dll!NtWaitForAlertByThreadId
+   40  CameraRaw.dll!zip_stat_init
+   39  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   18  CameraRaw.dll!AgRedeye_load
+   17  CameraRaw.dll!zip_source_win32w_create
+   14  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+    6  VCRUNTIME140.dll!memmove
+    2  win32u.dll!NtUserPeekMessage
+    2  win32u.dll!NtUserMessageCall
+    1  AgKernel.dll!lua_resume
+--- system-frame prefix (lock / wait type)
+   99  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   80  
+   39  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   14  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+    6  VCRUNTIME140.dll!memmove
+    2  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!TppBarrierAdjust < ntdll.dll!TppWorkWait < ntdll.dll!TpWaitForWork
+    2  win32u.dll!NtUserMessageCall < USER32.dll!SendMessageW < USER32.dll!SendMessageW
+    2  win32u.dll!NtUserPeekMessage < USER32.dll!PeekMessageW < USER32.dll!PeekMessageW
+--- first 3 non-system frames (who asked for the lock)
+   99  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   41  
+   15  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+    8  CameraRaw.dll!zip_stat_init+0xa1104 < CameraRaw.dll!AgRedeye_load+0xe6693d < CameraRaw.dll!CWinHDCScope::GetDC+0x4815e
+    4  CameraRaw.dll!zip_source_win32w_create+0x705e < CameraRaw.dll!zip_stat_init+0x95266 < CameraRaw.dll!zip_stat_init+0xa0a58
+    4  CameraRaw.dll!AgRedeye_load+0xe63254 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    3  CameraRaw.dll!zip_stat_init+0xa112c < CameraRaw.dll!AgRedeye_load+0xe6693d < CameraRaw.dll!CWinHDCScope::GetDC+0x4815e
+    3  CameraRaw.dll!zip_source_win32w_create+0x6c96 < CameraRaw.dll!zip_stat_init+0x950fb < CameraRaw.dll!zip_stat_init+0xa0a58
+    2  CameraRaw.dll!AgRedeye_load+0xe6321f < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  ?+0x14000000c0 < ?+0x14000000c0 < ?+0x1400000001
+    2  CameraRaw.dll!AgRedeye_load+0xcc31d6 < CameraRaw.dll!AgRedeye_load+0xa15085 < CameraRaw.dll!AgRedeye_load+0xa152fc
+    2  CameraRaw.dll!AgRedeye_load+0xe632bc < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0xe63288 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!zip_stat_init+0x9f078 < CameraRaw.dll!zip_stat_init+0x9eae1 < CameraRaw.dll!zip_stat_init+0x9eae1
+--- module chain, top to bottom (collapsed)
+   99  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   56  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   39  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   20  CameraRaw.dll < AgKernel.dll
+   14  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    3  VCRUNTIME140.dll < ?
+    2  win32u.dll < USER32.dll < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    2  ntdll.dll < CameraRaw.dll < AgKernel.dll
+    1  win32u.dll < ? < msvcrt.dll < ?
+    1  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=62% real_work=38%
+--- memory layout
+scan_ms=3334 allocations=62602
+private: allocations=61919 reserve_GB=190.4 commit_GB=105.2 commit_runs=147120
+mapped : allocations=424 commit_GB=11.8
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    276  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     276  avg_runs/alloc=   1.0
+2-16MB                       n=  61386  reserve_GB= 120.07  commit_GB= 103.94  commit_runs=  146333  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=     74  reserve_GB=   1.16  commit_GB=   0.55  commit_runs=     288  avg_runs/alloc=   3.9
+17-64MB                      n=     18  reserve_GB=   0.52  commit_GB=   0.43  commit_runs=      19  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      45  avg_runs/alloc=   9.0
+--- most common exact reserve sizes (private)
+  61359 x      2,048 KB   commit_GB=103.75
+    273 x      1,024 KB   commit_GB=0.02
+     74 x     16,384 KB   commit_GB=0.55
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     12 x      9,216 KB   commit_GB=0.09
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-131040  uptime_min=15.5  cores_last_10s=1.42  private_gb=105.0
+--- thread states
+pid=59708 samples=186 over 6 s threads=278
+total user cores=1.49 kernel cores=0.13 ctx_switches_per_s=4500
+
+  Tid UserCore KernCore CsPerSec Pri States                                                                                                 
+  --- -------- -------- -------- --- ------                                                                                                 
+45356    0.236    0.101     3638  12 UserRequest:53% Running:33% WrResource:6% Executive:3% WrUserRequest:2% Standby:2% WrAlertByThreadId:1%
+68544    0.244    0.008      149  10 WrAlertByThreadId:59% Running:24% WrPageIn:16% Executive:2%                                            
+69008    0.239    0.003      112  11 WrAlertByThreadId:61% Running:23% WrPageIn:14% WrQueue:2%                                              
+23428    0.241        0      131  11 WrAlertByThreadId:58% Running:25% WrPageIn:16% WrQueue:2%                                              
+15244    0.236    0.005      117  11 WrAlertByThreadId:59% Running:25% WrPageIn:14% WrQueue:2%                                              
+23376    0.228    0.008      130  11 WrAlertByThreadId:57% Running:24% WrPageIn:17% WrQueue:2%                                              
+54676    0.029        0       27  11 WrAlertByThreadId:98% Running:2%                                                                       
+68472     0.01        0       13  11 WrAlertByThreadId:99% Running:1%                                                                       
+63400    0.005        0       13  11 WrAlertByThreadId:99% Running:1%                                                                       
+58120    0.005        0       12  11 WrAlertByThreadId:99% Executive:1%                                                                     
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     62.79%  avg threads in state: 174.55
+WrQueue               18.37%  avg threads in state: 51.06
+UserRequest           17.10%  avg threads in state: 47.54
+WrUserRequest          0.73%  avg threads in state: 2.02
+Running                0.57%  avg threads in state: 1.58
+WrPageIn               0.28%  avg threads in state: 0.77
+DelayExec              0.13%  avg threads in state: 0.35
+WrResource             0.02%  avg threads in state: 0.06
+Executive              0.02%  avg threads in state: 0.05
+Standby                0.01%  avg threads in state: 0.02
+--- stacks
+hot threads (ms CPU in 2 s): 23376=453 68544=406 69008=391 23428=359 15244=328 45356=78 43888=0 6220=0 67596=0 9424=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  161  ntdll.dll!NtWaitForAlertByThreadId
+   34  ntdll.dll!NtReadFile
+   17  CameraRaw.dll!zip_source_win32handle_create
+    8  win32u.dll!NtUserTrackPopupMenuEx
+    8  ntdll.dll!NtDelayExecution
+    6  VCRUNTIME140.dll!memmove
+    5  ntdll.dll!NtCreateFile
+    2  CameraRaw.dll!CreateObject
+    2  CameraRaw.dll!CWinHDCScope::GetDC
+    1  ucrtbase.dll!ceilf
+--- system-frame prefix (lock / wait type)
+  100  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   61  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+   22  
+   20  ntdll.dll!NtReadFile < KERNELBASE.dll!ReadFile
+   14  ntdll.dll!NtReadFile
+    8  ntdll.dll!NtDelayExecution < KERNELBASE.dll!SleepEx
+    8  win32u.dll!NtUserTrackPopupMenuEx
+    6  VCRUNTIME140.dll!memmove
+--- first 3 non-system frames (who asked for the lock)
+  100  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   61  CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xd9ec < CameraRaw.dll!CWinHDCScope::GetDC+0x9e65b
+    8  ui.dll!AgMenu_popUpContextMenuL+0x34b < AgKernel.dll!lua_getstack+0xcba < AgKernel.dll!luaopen_table+0x3b44
+    8  substrate.dll!isArmArchitecture+0x7c1 < AgKernel.dll!lua_getstack+0xcba < AgKernel.dll!luaopen_table+0x3b44
+    8  
+    8  ?+0x149fffac0 < ?+0x149fffa01 < CameraRaw.dll!defaultCTJPEGMemoryManager+0xc4d98
+    5  CameraRaw.dll!AgRedeye_load+0xb5a403 < CameraRaw.dll!AgRedeye_load+0xb5aab2 < CameraRaw.dll!CTJPEGWarningHandler::operator=+0x22d2
+    5  ?+0xf01ffac0 < ?+0xf01ffa01 < CameraRaw.dll!defaultCTJPEGMemoryManager+0xc4d98
+    3  ?+0x11f1d5fac0 < ?+0x11f1d5fa01 < CameraRaw.dll!defaultCTJPEGMemoryManager+0xc4d98
+    2  CameraRaw.dll!AgRedeye_load+0xb5a818
+    2  ?+0x8 < ?+0x8
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8d9ebd < CameraRaw.dll!zip_source_win32handle_create+0x8d09ab < CameraRaw.dll!CWinHDCScope::GetDC+0x9b8ed
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8c7d53 < ?+0x100000240 < ?+0x3000000c0
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8d9d8c < CameraRaw.dll!zip_source_win32handle_create+0x8d09ab < CameraRaw.dll!CWinHDCScope::GetDC+0x9b8ed
+--- module chain, top to bottom (collapsed)
+  100  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   44  ntdll.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   18  ntdll.dll < KERNELBASE.dll < ? < CameraRaw.dll < ?
+   17  ntdll.dll < CameraRaw.dll < AgKernel.dll
+   15  ntdll.dll < ?
+    9  ntdll.dll < KERNELBASE.dll < substrate.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL
+    8  win32u.dll < ui.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    7  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  CameraRaw.dll < ?
+    5  CameraRaw.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=68% real_work=32%
+--- memory layout
+scan_ms=2701 allocations=62777
+private: allocations=62088 reserve_GB=190.8 commit_GB=104.7 commit_runs=143237
+mapped : allocations=430 commit_GB=11.9
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     76  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      75  avg_runs/alloc=   1.0
+1-2MB                        n=    263  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     263  avg_runs/alloc=   1.0
+2-16MB                       n=  61567  reserve_GB= 120.44  commit_GB= 103.54  commit_runs=  142478  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=     74  reserve_GB=   1.16  commit_GB=   0.49  commit_runs=     269  avg_runs/alloc=   3.6
+17-64MB                      n=     18  reserve_GB=   0.55  commit_GB=   0.45  commit_runs=      19  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      48  avg_runs/alloc=   9.6
+--- most common exact reserve sizes (private)
+  61538 x      2,048 KB   commit_GB=103.33
+    260 x      1,024 KB   commit_GB=0.02
+     74 x     16,384 KB   commit_GB=0.49
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     13 x      9,216 KB   commit_GB=0.10
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-131343  uptime_min=18.6  cores_last_10s=5.16  private_gb=105.2
+--- thread states
+pid=59708 samples=179 over 6 s threads=282
+total user cores=4.2 kernel cores=0.23 ctx_switches_per_s=2827
+
+  Tid UserCore KernCore CsPerSec Pri States                                                    
+  --- -------- -------- -------- --- ------                                                    
+68544    0.867    0.091      429   7 Running:97% WrAlertByThreadId:3% WrPushLock:1%            
+59736    0.825     0.06      385   8 Running:87% WrQueue:10% WrPushLock:2% WrAlertByThreadId:2%
+47628    0.589    0.003      265   8 Running:58% WrQueue:39% WrAlertByThreadId:2% Standby:1%   
+23376    0.592        0      289   8 Running:58% WrQueue:39% WrAlertByThreadId:3%              
+65016    0.586        0      274   8 Running:58% WrQueue:39% WrAlertByThreadId:2% Standby:1%   
+15244    0.259    0.065      126   8 WrQueue:70% Running:27% WrPushLock:3%                     
+20612    0.104        0       56   8 WrQueue:92% Running:8%                                    
+63824    0.099        0       59   8 WrQueue:93% Running:7%                                    
+65892    0.039        0       35   9 WrQueue:98% Running:2%                                    
+68612    0.034        0       31   9 WrQueue:99% Running:1%                                    
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     60.90%  avg threads in state: 171.74
+WrQueue               19.76%  avg threads in state: 55.72
+UserRequest           17.00%  avg threads in state: 47.93
+Running                1.47%  avg threads in state: 4.15
+WrUserRequest          0.71%  avg threads in state: 2.01
+DelayExec              0.13%  avg threads in state: 0.37
+WrPushLock             0.02%  avg threads in state: 0.05
+Standby                0.01%  avg threads in state: 0.02
+WrResource             0.01%  avg threads in state: 0.02
+--- stacks
+hot threads (ms CPU in 2 s): 68544=1938 65016=1672 59736=1516 47628=1516 23376=1203 20612=469 45356=62 67160=16 29748=0 9424=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   75  ntdll.dll!NtWaitForAlertByThreadId
+   73  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   25  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   24  CameraRaw.dll!CreateObject
+   19  CameraRaw.dll!zip_stat_index
+   15  VCRUNTIME140.dll!memmove
+    6  CameraRaw.dll!CWinHDCScope::GetDC
+    4  VCRUNTIME140.dll!memchr
+    3  ucrtbase.dll!floorf
+    2  ntdll.dll!NtFreeVirtualMemory
+--- system-frame prefix (lock / wait type)
+   75  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   73  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   51  
+   25  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+   15  VCRUNTIME140.dll!memmove
+    4  VCRUNTIME140.dll!memchr
+    3  ucrtbase.dll!floorf
+    1  ntdll.dll!RtlpEnterCriticalSectionContended
+--- first 3 non-system frames (who asked for the lock)
+   75  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   73  
+   25  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+   11  CameraRaw.dll!CreateObject+0x8d88e < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    3  CameraRaw.dll!CreateObject+0x8d6fc < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    3  CameraRaw.dll!CreateObject+0x8d885 < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x4c4f9 < CameraRaw.dll!CreateObject+0x113c2c < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!zip_stat_index+0x4dc72 < CameraRaw.dll!zip_stat_init+0x61836 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    2  CameraRaw.dll!CreateObject+0xe4078 < CameraRaw.dll!CreateObject+0x113c2c < CameraRaw.dll!CreateObject+0x116a0c
+    2  CameraRaw.dll!zip_stat_index+0x4d29f < CameraRaw.dll!zip_stat_index+0x4dd21 < CameraRaw.dll!zip_stat_init+0x61836
+    2  CameraRaw.dll!zip_stat_init+0x321bf < CameraRaw.dll!zip_stat_init+0x7741d < CameraRaw.dll!zip_stat_init+0x61d34
+    1  CameraRaw.dll!CreateObject+0x8d88e < ?+0x5a000000fe0 < ?+0x14d5f3de0
+    1  CameraRaw.dll!CreateObject+0x8d88a < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    1  CameraRaw.dll!CreateObject+0x8d6eb < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+--- module chain, top to bottom (collapsed)
+   75  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   73  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   26  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   25  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+   14  CameraRaw.dll < AgKernel.dll
+    6  CameraRaw.dll < ?
+    4  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    3  VCRUNTIME140.dll < CameraRaw.dll < ? < CameraRaw.dll < ? < CameraRaw.dll
+    2  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    2  CameraRaw.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=69% real_work=30%
+--- memory layout
+scan_ms=3063 allocations=63074
+private: allocations=62386 reserve_GB=191.4 commit_GB=104.9 commit_runs=145383
+mapped : allocations=429 commit_GB=11.8
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    271  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     271  avg_runs/alloc=   1.0
+2-16MB                       n=  61859  reserve_GB= 121.00  commit_GB= 103.68  commit_runs=  144623  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=     74  reserve_GB=   1.16  commit_GB=   0.56  commit_runs=     263  avg_runs/alloc=   3.6
+17-64MB                      n=     17  reserve_GB=   0.50  commit_GB=   0.41  commit_runs=      18  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  61831 x      2,048 KB   commit_GB=103.48
+    268 x      1,024 KB   commit_GB=0.02
+     74 x     16,384 KB   commit_GB=0.56
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     13 x      9,216 KB   commit_GB=0.10
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-131646  uptime_min=21.6  cores_last_10s=4.81  private_gb=106.4
+--- thread states
+pid=59708 samples=198 over 6 s threads=273
+total user cores=3.27 kernel cores=0.02 ctx_switches_per_s=1066
+
+  Tid UserCore KernCore CsPerSec Pri States                                  
+  --- -------- -------- -------- --- ------                                  
+65892    0.658        0       78   8 Running:65% WrQueue:35%                 
+63824    0.658        0       90   8 Running:66% WrQueue:34%                 
+61880     0.64        0      101   8 Running:65% WrQueue:35%                 
+68544    0.637        0      112   7 Running:65% WrAlertByThreadId:35%       
+68612    0.604        0      114   8 Running:61% WrQueue:39%                 
+65016    0.044        0        7   8 WrQueue:95% Running:5%                  
+46324    0.013    0.016        6   8 WrQueue:97% Running:3%                  
+45356        0    0.008      475  10 UserRequest:98% WrResource:1% Running:1%
+44684    0.005        0       14   8 WrAlertByThreadId:85% DelayExec:15%     
+67160    0.003        0       14   8 WrAlertByThreadId:85% DelayExec:15%     
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     63.02%  avg threads in state: 172.05
+UserRequest           17.58%  avg threads in state: 47.98
+WrQueue               17.34%  avg threads in state: 47.34
+Running                1.21%  avg threads in state: 3.30
+WrUserRequest          0.73%  avg threads in state: 2.00
+DelayExec              0.11%  avg threads in state: 0.31
+WrResource             0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 68612=1641 65892=1625 68544=1625 61880=1203 63824=1016 66928=0 9424=0 43888=0 59336=0 30940=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  125  ntdll.dll!NtWaitForAlertByThreadId
+   98  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   23  CameraRaw.dll!zip_stat_init
+    3  CameraRaw.dll!zip_stat_index
+    1  ucrtbase.dll!asin
+--- system-frame prefix (lock / wait type)
+  125  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   98  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   26  
+    1  ucrtbase.dll!asin
+--- first 3 non-system frames (who asked for the lock)
+  125  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   98  
+   11  CameraRaw.dll!zip_stat_init+0x911b8 < CameraRaw.dll!zip_stat_init+0x4a05d < CameraRaw.dll!zip_stat_init+0x46988
+    7  CameraRaw.dll!zip_stat_init+0x911b1 < CameraRaw.dll!zip_stat_init+0x4a05d < CameraRaw.dll!zip_stat_init+0x46988
+    2  CameraRaw.dll!zip_stat_init+0x90fd8 < CameraRaw.dll!zip_stat_init+0x4a05d < CameraRaw.dll!zip_stat_init+0x46988
+    1  CameraRaw.dll!zip_stat_init+0x877c0 < CameraRaw.dll!zip_stat_init+0xc467 < CameraRaw.dll!zip_stat_init+0x19c7e
+    1  CameraRaw.dll!zip_stat_init+0x91024 < CameraRaw.dll!zip_stat_init+0x4a05d < CameraRaw.dll!zip_stat_init+0x46988
+    1  CameraRaw.dll!zip_stat_index+0x4e1f7 < CameraRaw.dll!zip_stat_index+0x4e3d9 < CameraRaw.dll!zip_stat_init+0x61e02
+    1  CameraRaw.dll!zip_stat_index+0x4e3f5 < CameraRaw.dll!zip_stat_init+0x61e02 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    1  CameraRaw.dll!zip_stat_index+0x4e3cb < CameraRaw.dll!zip_stat_init+0x61e02 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    1  CameraRaw.dll!zip_stat_init+0x7c3b9 < CameraRaw.dll!zip_stat_init+0x15cf5 < CameraRaw.dll!zip_stat_init+0x5136
+    1  CameraRaw.dll!zip_stat_init+0x14bb6 < CameraRaw.dll!zip_stat_init+0x1f2e8 < CameraRaw.dll!zip_stat_init+0x5218
+--- module chain, top to bottom (collapsed)
+  125  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   98  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   22  CameraRaw.dll < AgKernel.dll
+    2  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    1  CameraRaw.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL
+    1  CameraRaw.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+    1  ucrtbase.dll < CameraRaw.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=89% real_work=11%
+--- memory layout
+scan_ms=4316 allocations=63182
+private: allocations=62493 reserve_GB=192.1 commit_GB=104.9 commit_runs=145752
+mapped : allocations=430 commit_GB=11.9
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    271  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     271  avg_runs/alloc=   1.0
+2-16MB                       n=  61927  reserve_GB= 121.13  commit_GB= 103.74  commit_runs=  144931  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.51  commit_runs=     324  avg_runs/alloc=   2.9
+17-64MB                      n=     17  reserve_GB=   0.50  commit_GB=   0.41  commit_runs=      18  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  61899 x      2,048 KB   commit_GB=103.54
+    268 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.51
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     13 x      9,216 KB   commit_GB=0.10
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-131953  uptime_min=24.7  cores_last_10s=5.15  private_gb=105.9
+--- thread states
+pid=59708 samples=193 over 6 s threads=272
+total user cores=4.04 kernel cores=0.09 ctx_switches_per_s=1881
+
+  Tid UserCore KernCore CsPerSec Pri States                                                  
+  --- -------- -------- -------- --- ------                                                  
+68544    0.877    0.086      306   7 Running:98% Executive:2%                                
+45668    0.781    0.003      263   8 Running:79% WrQueue:21%                                 
+69232    0.784        0      266   8 Running:78% WrQueue:21% WrAlertByThreadId:1%            
+28640    0.781        0      252   9 Running:79% WrQueue:21%                                 
+68612    0.781        0      262   8 Running:79% WrQueue:21%                                 
+50096    0.026        0        3   8 WrAlertByThreadId:97% Running:3%                        
+45356    0.008        0      467  10 UserRequest:97% Running:2% Executive:1% WrUserRequest:1%
+66928        0        0        0  10 WrAlertByThreadId:100%                                  
+49764        0        0        0   9 WrAlertByThreadId:100%                                  
+15428        0        0        0   9 WrAlertByThreadId:100%                                  
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     63.23%  avg threads in state: 171.98
+UserRequest           17.26%  avg threads in state: 46.96
+WrQueue               17.22%  avg threads in state: 46.83
+Running                1.54%  avg threads in state: 4.20
+WrUserRequest          0.74%  avg threads in state: 2.01
+Executive              0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 68544=2016 67160=16 44684=16 6220=0 43888=0 30940=0 31564=0 9424=0 29748=0 51236=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  225  ntdll.dll!NtWaitForAlertByThreadId
+   17  ntdll.dll!NtSetInformationFile
+    2  CameraRaw.dll!AgRedeye_load
+    1  ntdll.dll!NtCreateFile
+    1  CameraRaw.dll!zip_source_win32handle_create
+    1  CameraRaw.dll!CWinHDCScope::GetDC
+    1  CameraRaw.dll!private_load_AgColorProfile
+    1  ntdll.dll!RtlReleaseSRWLockExclusive
+    1  ntdll.dll!RtlpHpLfhSubsegmentFreeBlock
+--- system-frame prefix (lock / wait type)
+  225  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   17  ntdll.dll!NtSetInformationFile < KERNELBASE.dll!SetEndOfFile
+    5  
+    1  ntdll.dll!NtCreateFile < KERNELBASE.dll!CreateFileInternal < KERNELBASE.dll!CreateFileW
+    1  ntdll.dll!RtlpHpLfhSubsegmentFreeBlock < ntdll.dll!RtlpFreeHeapInternal < ntdll.dll!RtlpHpFreeWithExceptionProtection < ntdll.dll!RtlFreeHeap < ucrtbase.dll!_free_base < ntdll.dll!RtlpHpFreeWithExceptionProtection
+    1  ntdll.dll!RtlReleaseSRWLockExclusive
+--- first 3 non-system frames (who asked for the lock)
+  225  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   17  CameraRaw.dll!AgRedeye_load+0xa962fa < CameraRaw.dll!AgRedeye_load+0xa90162 < CameraRaw.dll!AgRedeye_load+0xa91479
+    1  CameraRaw.dll!AgRedeye_load+0x7efe20 < CameraRaw.dll!AgRedeye_load+0xb5233b < CameraRaw.dll!AgRedeye_load+0xb5233b
+    1  CameraRaw.dll!AgRedeye_load+0xb5a403 < CameraRaw.dll!AgRedeye_load+0xb5aab2 < CameraRaw.dll!CTJPEGWarningHandler::operator=+0x22d2
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x2a1da6 < CameraRaw.dll!CWinHDCScope::GetDC+0x1fbc78 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f44f4
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8c2035 < ?+0x4 < ?+0x940843060
+    1  CameraRaw.dll!private_load_AgColorProfile+0x41f3
+    1  CameraRaw.dll!AgRedeye_load+0xa9503c < CameraRaw.dll!AgRedeye_load+0xa88282 < CameraRaw.dll!AgRedeye_load+0xa880f6
+    1  ?+0x14d5fe690
+    1  ?+0xd13d9cf0 < ?+0x1150bf3b00 < ?+0xd13d9cf0
+--- module chain, top to bottom (collapsed)
+  225  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   18  ntdll.dll < KERNELBASE.dll < CameraRaw.dll < AgKernel.dll
+    3  CameraRaw.dll < AgKernel.dll
+    1  ntdll.dll < ucrtbase.dll < ntdll.dll < ?
+    1  CameraRaw.dll < ? < CameraRaw.dll
+    1  CameraRaw.dll
+    1  ntdll.dll < ? < ntdll.dll < ? < CameraRaw.dll < ntdll.dll < CameraRaw.dll < AgKernel.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=90% real_work=10%
+--- memory layout
+scan_ms=2441 allocations=63361
+private: allocations=62673 reserve_GB=192.5 commit_GB=105.6 commit_runs=146889
+mapped : allocations=430 commit_GB=11.9
+image  : allocations=258
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    261  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     261  avg_runs/alloc=   1.0
+2-16MB                       n=  62117  reserve_GB= 121.58  commit_GB= 104.24  commit_runs=  146071  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.68  commit_runs=     331  avg_runs/alloc=   2.9
+17-64MB                      n=     17  reserve_GB=   0.50  commit_GB=   0.41  commit_runs=      18  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.41  commit_GB=   0.22  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62082 x      2,048 KB   commit_GB=103.96
+    258 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.68
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     13 x      9,216 KB   commit_GB=0.10
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-132256  uptime_min=27.8  cores_last_10s=4.80  private_gb=105.8
+--- thread states
+pid=59708 samples=188 over 6 s threads=280
+total user cores=4.31 kernel cores=0.2 ctx_switches_per_s=1868
+
+  Tid UserCore KernCore CsPerSec Pri States                               
+  --- -------- -------- -------- --- ------                               
+68544    0.895    0.075      296   8 Running:98% WrAlertByThreadId:2%     
+56100    0.549    0.055      118   9 Running:61% WrQueue:39% WrPushLock:1%
+65016    0.523    0.055      134   8 Running:55% WrQueue:44% WrPushLock:1%
+19128    0.398        0       97   9 WrQueue:60% Running:40%              
+45668    0.393        0      100   9 WrQueue:61% Running:39%              
+69232    0.346        0       78   9 WrQueue:66% Running:34%              
+65892    0.315        0      121   8 WrQueue:70% Running:30%              
+41760    0.315        0      109   8 WrQueue:70% Running:30%              
+61196    0.312    0.003      107   8 WrQueue:70% Running:30%              
+64364    0.039    0.003       29   9 WrQueue:98% Running:2%               
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     61.43%  avg threads in state: 172.02
+WrQueue               19.52%  avg threads in state: 54.64
+UserRequest           16.77%  avg threads in state: 46.96
+Running                1.55%  avg threads in state: 4.33
+WrUserRequest          0.72%  avg threads in state: 2.01
+WrResource             0.01%  avg threads in state: 0.02
+WrPushLock             0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 61196=2031 41760=2031 65892=2031 68544=2031 65016=2031 45356=31 44684=16 67160=16 68472=16 29748=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  101  ntdll.dll!NtWaitForAlertByThreadId
+   41  CameraRaw.dll!CWinHDCScope::GetDC
+   36  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   24  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   16  CameraRaw.dll!CreateObject
+    8  CameraRaw.dll!zip_stat_index
+    6  CameraRaw.dll!zip_source_win32handle_create
+    4  ntdll.dll!NtAllocateVirtualMemoryEx
+    4  ucrtbase.dll!pow
+    4  VCRUNTIME140.dll!memchr
+--- system-frame prefix (lock / wait type)
+  100  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   71  
+   36  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   24  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+    4  VCRUNTIME140.dll!memchr
+    4  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    4  ucrtbase.dll!pow
+    2  VCRUNTIME140.dll!memmove
+--- first 3 non-system frames (who asked for the lock)
+  100  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   36  
+   24  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+    2  CameraRaw.dll!CreateObject+0x1074d3 < CameraRaw.dll!AgRedeye_load+0xd1969b < CameraRaw.dll!AgRedeye_load+0xd1d6ac
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x4c7c2 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x2a1db0 < CameraRaw.dll!CWinHDCScope::GetDC+0x1fbc78 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f44f4
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x31cbe < CameraRaw.dll!zip_stat_init+0x2d6fe
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x3228e < CameraRaw.dll!zip_stat_init+0x7741d
+    2  CameraRaw.dll!zip_stat_init+0x32d5f < CameraRaw.dll!zip_stat_init+0x77449 < CameraRaw.dll!zip_stat_init+0x61d34
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x31cbe < CameraRaw.dll!zip_stat_init+0x773f1
+    2  ?+0x445
+    2  CameraRaw.dll!zip_stat_init+0x321bf < CameraRaw.dll!zip_stat_init+0x7741d < CameraRaw.dll!zip_stat_init+0x61d34
+    1  CameraRaw.dll!CreateObject+0xed7e1 < CameraRaw.dll!CreateObject+0xecbd0 < CameraRaw.dll!CWinHDCScope::GetDC+0x77f25
+    1  CameraRaw.dll!CreateObject+0xed01b < CameraRaw.dll!CreateObject+0xecbd0 < CameraRaw.dll!CreateObject+0x12ef81
+--- module chain, top to bottom (collapsed)
+  100  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   40  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   36  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   24  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+   12  CameraRaw.dll < AgKernel.dll
+    9  CameraRaw.dll < ?
+    6  ntdll.dll < ?
+    6  CameraRaw.dll
+    3  CameraRaw.dll < ? < CameraRaw.dll
+    3  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=64% real_work=35%
+--- memory layout
+scan_ms=2995 allocations=63804
+private: allocations=63107 reserve_GB=193.6 commit_GB=105.6 commit_runs=146845
+mapped : allocations=439 commit_GB=12.1
+image  : allocations=258
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    265  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     265  avg_runs/alloc=   1.0
+2-16MB                       n=  62542  reserve_GB= 122.44  commit_GB= 104.06  commit_runs=  146039  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.59  commit_runs=     308  avg_runs/alloc=   2.7
+17-64MB                      n=     21  reserve_GB=   0.63  commit_GB=   0.53  commit_runs=      22  avg_runs/alloc=   1.0
+64-256MB                     n=      5  reserve_GB=   0.54  commit_GB=   0.34  commit_runs=       5  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      51  avg_runs/alloc=  10.2
+--- most common exact reserve sizes (private)
+  62504 x      2,048 KB   commit_GB=103.75
+    262 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.59
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     14 x      9,216 KB   commit_GB=0.11
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-132558  uptime_min=30.8  cores_last_10s=4.86  private_gb=106.6
+--- thread states
+pid=59708 samples=185 over 6 s threads=284
+total user cores=4.74 kernel cores=0.46 ctx_switches_per_s=20167
+
+  Tid UserCore KernCore CsPerSec Pri States                                                             
+  --- -------- -------- -------- --- ------                                                             
+68544    0.531    0.005     1129   8 Running:51% WrAlertByThreadId:48% Ready:1%                         
+ 5524     0.52    0.005     1016   9 Running:52% WrAlertByThreadId:33% WrQueue:15%                      
+63940    0.018    0.382     1453   9 WrAlertByThreadId:56% Running:41% Ready:2% Standby:1% WrResource:1%
+45668     0.38    0.008     1001   9 WrAlertByThreadId:34% WrQueue:33% Running:33% Standby:1%           
+69232    0.356    0.003     1019   9 WrAlertByThreadId:34% WrQueue:33% Running:32% Standby:1%           
+61196    0.356    0.003      972   9 WrQueue:35% Running:34% WrAlertByThreadId:31% Standby:1%           
+55088    0.213    0.003      981   9 WrQueue:54% WrAlertByThreadId:34% Running:12%                      
+63956    0.208    0.005      992   9 WrQueue:54% WrAlertByThreadId:33% Running:13%                      
+49684      0.2    0.005     1032   9 WrQueue:54% WrAlertByThreadId:34% Running:12% Ready:1%             
+41760    0.198    0.003     1007   9 WrQueue:54% WrAlertByThreadId:33% Running:13%                      
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     64.34%  avg threads in state: 179.94
+UserRequest           17.15%  avg threads in state: 47.96
+WrQueue               15.96%  avg threads in state: 44.63
+Running                1.78%  avg threads in state: 4.97
+WrUserRequest          0.72%  avg threads in state: 2.01
+Ready                  0.02%  avg threads in state: 0.06
+Standby                0.02%  avg threads in state: 0.06
+Executive              0.01%  avg threads in state: 0.02
+WrResource             0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 63940=1844 69232=391 53808=375 57424=375 53864=344 53072=312 49684=312 45668=312 5524=297 54388=297
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  139  ntdll.dll!NtWaitForAlertByThreadId
+   34  CameraRaw.dll!zip_source_win32handle_create
+   22  CameraRaw.dll!CreateObject
+   19  ntdll.dll!NtWriteFile
+   15  VCRUNTIME140.dll!memmove
+    9  CameraRaw.dll!AgRedeye_load
+    4  ucrtbase.dll!floorf
+    2  ntdll.dll!RtlAcquireSRWLockExclusive
+    2  ntdll.dll!NtAlertThreadByThreadId
+    2  CameraRaw.dll!CWinHDCScope::GetDC
+--- system-frame prefix (lock / wait type)
+   67  
+   62  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+   50  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlAcquireSRWLockExclusive < MSVCP140.dll!Mtx_lock
+   15  ntdll.dll!NtWriteFile < KERNELBASE.dll!WriteFile
+    9  VCRUNTIME140.dll!memmove
+    6  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+    5  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlAcquireSRWLockExclusive < MSVCP140.dll!Mtx_unlock < ntdll.dll!RtlpWakeByAddress < ntdll.dll!RtlLeaveCriticalSection
+    5  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended
+--- first 3 non-system frames (who asked for the lock)
+   38  CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xda24 < CameraRaw.dll!AgRedeye_load+0xe8a0a6
+   36  CameraRaw.dll!AgRedeye_load+0xa890e3 < CameraRaw.dll!AgRedeye_load+0xe8a340 < CameraRaw.dll!AgRedeye_load+0xa1a018
+   14  CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xda24 < CameraRaw.dll!AgRedeye_load+0xe8c7f5
+   14  
+   11  CameraRaw.dll!AgRedeye_load+0xa929b8 < CameraRaw.dll!AgRedeye_load+0xa92cf8 < CameraRaw.dll!AgRedeye_load+0xa8969b
+    4  CameraRaw.dll!zip_source_win32handle_create+0x88f474 < CameraRaw.dll!AgRedeye_load+0x642d2e < CameraRaw.dll!AgRedeye_load+0x743d00
+    3  CameraRaw.dll!AgRedeye_load+0xa929b8 < CameraRaw.dll!AgRedeye_load+0xa92cf8 < CameraRaw.dll!AgRedeye_load+0xa896cd
+    3  CameraRaw.dll!CreateObject+0xe463e < CameraRaw.dll!AgRedeye_load+0xa1dc00 < CameraRaw.dll!AgRedeye_load+0xa1a018
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x982ed < CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xda24
+    3  CameraRaw.dll!CreateObject+0xb7f95 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!CreateObject+0xb8003 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!CreateObject+0xb8043 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!AgRedeye_load+0xa94886 < CameraRaw.dll!AgRedeye_load+0xa93669 < CameraRaw.dll!AgRedeye_load+0xa139e8
+    3  CameraRaw.dll!AgRedeye_load+0xa87b14 < CameraRaw.dll!AgRedeye_load+0xe8ac7b < CameraRaw.dll!AgRedeye_load+0xa1a0da
+--- module chain, top to bottom (collapsed)
+   56  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   49  ntdll.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   44  ntdll.dll < MSVCP140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   10  ntdll.dll < KERNELBASE.dll < CameraRaw.dll < ucrtbase.dll < KERNEL32.DLL < ntdll.dll
+   10  ntdll.dll < ?
+    6  VCRUNTIME140.dll < MSVCP140.dll
+    6  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  CameraRaw.dll
+    5  ntdll.dll < MSVCP140.dll < CameraRaw.dll < ?
+    5  ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=56% real_work=44%
+--- memory layout
+scan_ms=3095 allocations=63814
+private: allocations=63117 reserve_GB=193.6 commit_GB=105.5 commit_runs=147110
+mapped : allocations=439 commit_GB=12.1
+image  : allocations=258
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    276  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     276  avg_runs/alloc=   1.0
+2-16MB                       n=  62542  reserve_GB= 122.44  commit_GB= 104.12  commit_runs=  146282  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.51  commit_runs=     320  avg_runs/alloc=   2.8
+17-64MB                      n=     20  reserve_GB=   0.58  commit_GB=   0.48  commit_runs=      21  avg_runs/alloc=   1.1
+64-256MB                     n=      5  reserve_GB=   0.54  commit_GB=   0.34  commit_runs=       5  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      51  avg_runs/alloc=  10.2
+--- most common exact reserve sizes (private)
+  62504 x      2,048 KB   commit_GB=103.81
+    273 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.51
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     14 x      9,216 KB   commit_GB=0.11
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-132901  uptime_min=33.9  cores_last_10s=5.98  private_gb=106.2
+--- thread states
+pid=59708 samples=200 over 6 s threads=277
+total user cores=5.8 kernel cores=0.02 ctx_switches_per_s=1305
+
+  Tid UserCore KernCore CsPerSec Pri States                                                              
+  --- -------- -------- -------- --- ------                                                              
+54388    0.994        0       49   8 Running:99% WrQueue:1%                                              
+27096    0.991    0.003       39   8 Running:100%                                                        
+56100    0.991        0       43   8 Running:99% WrQueue:1%                                              
+53072    0.989        0       46   8 Running:99% WrQueue:1%                                              
+65892    0.989        0       37   8 Running:99% WrQueue:1%                                              
+53864    0.176    0.003      109   9 WrAlertByThreadId:67% WrPageIn:18% Running:14% WrQueue:2%           
+19128    0.174    0.003      105   9 WrAlertByThreadId:66% WrPageIn:17% Running:15% WrQueue:2% Standby:1%
+30328    0.169    0.003      107   9 WrAlertByThreadId:65% Running:18% WrPageIn:16% WrQueue:2%           
+68544    0.166        0      106   8 WrAlertByThreadId:64% WrPageIn:19% Running:17% Executive:1%         
+61196    0.151        0      110   9 WrAlertByThreadId:67% Running:17% WrPageIn:15% WrQueue:2%           
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     62.92%  avg threads in state: 174.29
+UserRequest           17.31%  avg threads in state: 47.95
+WrQueue               16.64%  avg threads in state: 46.09
+Running                2.09%  avg threads in state: 5.78
+WrUserRequest          0.73%  avg threads in state: 2.02
+WrPageIn               0.31%  avg threads in state: 0.85
+Executive              0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+Standby                0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 53072=2031 27096=2031 65892=2031 54388=2031 56100=2031 61196=344 30328=312 68544=297 53864=297 19128=281
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   66  CameraRaw.dll!zip_source_win32handle_create
+   59  ntdll.dll!NtWaitForAlertByThreadId
+   25  ntdll.dll!NtReadFile
+   19  ucrtbase.dll!fdlog
+   16  VCRUNTIME140.dll!memmove
+   14  ucrtbase.dll!exp2f
+   11  CameraRaw.dll!AgRedeye_load
+   10  ucrtbase.dll!fdexp
+   10  CameraRaw.dll!CreateObject
+    6  CameraRaw.dll!CWinHDCScope::GetDC
+--- system-frame prefix (lock / wait type)
+   93  
+   59  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+   19  ucrtbase.dll!fdlog
+   16  VCRUNTIME140.dll!memmove
+   14  ntdll.dll!NtReadFile
+   14  ucrtbase.dll!exp2f
+   11  ntdll.dll!NtReadFile < KERNELBASE.dll!ReadFile
+   10  ucrtbase.dll!fdexp < ucrtbase.dll!exp2f
+--- first 3 non-system frames (who asked for the lock)
+   59  CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xd9ec < CameraRaw.dll!CWinHDCScope::GetDC+0x9e65b
+   15  CameraRaw.dll!zip_source_win32handle_create+0x895a56 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+   11  CameraRaw.dll!zip_source_win32handle_create+0x8959c0 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    7  CameraRaw.dll!zip_source_win32handle_create+0x895a1f < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    6  CameraRaw.dll!zip_source_win32handle_create+0x8959ed < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    6  CameraRaw.dll!zip_source_win32handle_create+0x895680 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    5  
+    4  ?+0x160effac0 < ?+0x160effa01 < CameraRaw.dll!defaultCTJPEGMemoryManager+0xc4d98
+    4  CameraRaw.dll!AgRedeye_load+0xc1aa9d < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8956d3 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8956fb < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    2  ?+0x3 < ?+0x3
+    2  ?+0xf01ffac0 < ?+0xf01ffa01 < CameraRaw.dll!defaultCTJPEGMemoryManager+0xc4d98
+    2  CameraRaw.dll!zip_source_win32handle_create+0x8a0bd8 < CameraRaw.dll!AgRedeye_load+0x918c50 < CameraRaw.dll!AgRedeye_load+0x743c88
+--- module chain, top to bottom (collapsed)
+   51  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   45  ntdll.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   43  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   17  CameraRaw.dll < AgKernel.dll
+   14  ntdll.dll < ?
+   14  ntdll.dll < CameraRaw.dll < AgKernel.dll
+   13  CameraRaw.dll < ?
+   11  CameraRaw.dll
+   10  ucrtbase.dll < CameraRaw.dll < AgKernel.dll
+   10  ntdll.dll < KERNELBASE.dll < ? < CameraRaw.dll < ?
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=24% real_work=76%
+--- memory layout
+scan_ms=2279 allocations=63804
+private: allocations=63107 reserve_GB=193.4 commit_GB=105.9 commit_runs=146968
+mapped : allocations=439 commit_GB=12.1
+image  : allocations=258
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    266  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     266  avg_runs/alloc=   1.0
+2-16MB                       n=  62546  reserve_GB= 122.50  commit_GB= 104.74  commit_runs=  146152  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.52  commit_runs=     324  avg_runs/alloc=   2.9
+17-64MB                      n=     18  reserve_GB=   0.51  commit_GB=   0.41  commit_runs=      19  avg_runs/alloc=   1.1
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62504 x      2,048 KB   commit_GB=104.37
+    263 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.52
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     14 x      9,216 KB   commit_GB=0.11
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-133201  uptime_min=36.9  cores_last_10s=4.83  private_gb=105.7
+--- thread states
+pid=59708 samples=183 over 6 s threads=277
+total user cores=4.33 kernel cores=0.2 ctx_switches_per_s=1726
+
+  Tid UserCore KernCore CsPerSec Pri States                                          
+  --- -------- -------- -------- --- ------                                          
+68544    0.904    0.078      264   7 Running:98% WrAlertByThreadId:1% WrPushLock:1%  
+62112    0.595     0.06      114   8 Running:63% WrQueue:34% WrPushLock:2% Standby:1%
+30328    0.626        0      141   8 Running:63% WrQueue:37% WrAlertByThreadId:1%    
+53808    0.447        0       75   8 WrQueue:55% Running:45%                         
+65892    0.431        0       79   9 WrQueue:56% Running:44%                         
+54388    0.247    0.052       75   8 WrQueue:72% Running:28% WrPushLock:1%           
+19128    0.276    0.003       87   8 WrQueue:74% Running:25% Standby:1%              
+53864    0.276        0       88   8 WrQueue:74% Running:26% WrAlertByThreadId:1%    
+63956    0.276        0       73   8 WrQueue:74% Running:26%                         
+41760    0.039        0       28   8 WrQueue:98% Running:2%                          
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     62.10%  avg threads in state: 172.03
+WrQueue               18.27%  avg threads in state: 50.61
+UserRequest           17.30%  avg threads in state: 47.92
+Running                1.57%  avg threads in state: 4.35
+WrUserRequest          0.73%  avg threads in state: 2.02
+WrPushLock             0.01%  avg threads in state: 0.03
+Standby                0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+WrResource             0.00%  avg threads in state: 0.01
+Executive              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 19128=2031 63956=2031 53864=2031 30328=2016 68544=2000 44684=47 50096=31 68472=16 51236=0 9424=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  123  ntdll.dll!NtWaitForAlertByThreadId
+   36  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   34  CameraRaw.dll!CWinHDCScope::GetDC
+   17  CameraRaw.dll!zip_stat_index
+   10  CameraRaw.dll!CreateObject
+    9  CameraRaw.dll!zip_source_win32handle_create
+    5  VCRUNTIME140.dll!memmove
+    3  VCRUNTIME140.dll!memchr
+    3  ntdll.dll!NtAllocateVirtualMemoryEx
+    2  ucrtbase.dll!pow
+--- system-frame prefix (lock / wait type)
+  123  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   75  
+   36  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+    3  VCRUNTIME140.dll!memchr
+    3  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    3  VCRUNTIME140.dll!memmove
+    2  ucrtbase.dll!pow
+    1  ucrtbase.dll!_fdtest
+--- first 3 non-system frames (who asked for the lock)
+  123  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   37  
+    2  ?+0x45f
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x2a1da6 < CameraRaw.dll!CWinHDCScope::GetDC+0x1fbc78 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f44f4
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x3228e < CameraRaw.dll!zip_stat_init+0x7741d
+    2  CameraRaw.dll!zip_stat_index+0x4dc86 < CameraRaw.dll!zip_stat_init+0x61836 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x4dd42 < CameraRaw.dll!CreateObject+0x11457e < CameraRaw.dll!CreateObject+0x1172d0
+    1  CameraRaw.dll!CreateObject+0xa06c2 < CameraRaw.dll!AgRedeye_load+0xc3e533 < CameraRaw.dll!AgRedeye_load+0x743ed0
+    1  ?+0x45e
+    1  CameraRaw.dll!zip_source_win32handle_create+0x857ecb < CameraRaw.dll!CreateObject+0xe40a0 < ?+0x24242e8b0
+    1  CameraRaw.dll!AgRedeye_load+0x6773af < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!CWinHDCScope::GetDC+0x47a2a
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8c31f8 < CameraRaw.dll!AgRedeye_load+0x674bcc < CameraRaw.dll!AgRedeye_load+0xb0d5bc
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8c4781 < CameraRaw.dll!AgRedeye_load+0xc3e2c2 < CameraRaw.dll!AgRedeye_load+0x743ed0
+    1  CameraRaw.dll!zip_source_win32handle_create+0x8c48d7 < CameraRaw.dll!AgRedeye_load+0xc3e2c2 < CameraRaw.dll!AgRedeye_load+0x743ed0
+--- module chain, top to bottom (collapsed)
+  123  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   37  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   36  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   15  CameraRaw.dll < AgKernel.dll
+   10  CameraRaw.dll
+    9  CameraRaw.dll < ?
+    4  ntdll.dll < ?
+    2  VCRUNTIME140.dll < CameraRaw.dll < AgKernel.dll
+    2  VCRUNTIME140.dll < CameraRaw.dll
+    2  AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=64% real_work=36%
+--- memory layout
+scan_ms=2893 allocations=63805
+private: allocations=63108 reserve_GB=193.5 commit_GB=105.4 commit_runs=146942
+mapped : allocations=439 commit_GB=12.1
+image  : allocations=258
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    266  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     266  avg_runs/alloc=   1.0
+2-16MB                       n=  62545  reserve_GB= 122.47  commit_GB= 104.12  commit_runs=  146138  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.58  commit_runs=     310  avg_runs/alloc=   2.7
+17-64MB                      n=     19  reserve_GB=   0.54  commit_GB=   0.44  commit_runs=      20  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.43  commit_GB=   0.24  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62504 x      2,048 KB   commit_GB=103.78
+    263 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.58
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     15 x      9,216 KB   commit_GB=0.12
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-133503  uptime_min=39.9  cores_last_10s=0.01  private_gb=105.7
+idle (under 0.5 cores): thread and stack sampling skipped
+
+##### SNAPSHOT 20261206-133804  uptime_min=42.9  cores_last_10s=4.79  private_gb=105.8
+--- thread states
+pid=59708 samples=181 over 6 s threads=275
+total user cores=4.37 kernel cores=0.18 ctx_switches_per_s=1887
+
+  Tid UserCore KernCore CsPerSec Pri States                          
+  --- -------- -------- -------- --- ------                          
+68544    0.905    0.062      276   7 Running:98% WrAlertByThreadId:2%
+63956    0.845    0.044      195   8 Running:91% WrQueue:9%          
+57400    0.824    0.057      215   8 Running:88% WrQueue:12%         
+56100    0.624        0      133   9 Running:62% WrQueue:38%         
+62112    0.624        0      143   9 Running:62% WrQueue:38%         
+31580    0.088        0       58   9 WrQueue:93% Running:7%          
+41760    0.088        0       36   9 WrQueue:93% Running:7%          
+30328    0.057    0.003       35   8 WrQueue:96% Running:4%          
+25468    0.055    0.003       43   8 WrQueue:96% Running:4%          
+53864    0.057        0       45   8 WrQueue:96% Running:4%          
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     62.55%  avg threads in state: 172.02
+WrQueue               18.04%  avg threads in state: 49.60
+UserRequest           17.07%  avg threads in state: 46.95
+Running                1.59%  avg threads in state: 4.38
+WrUserRequest          0.73%  avg threads in state: 2.01
+WrResource             0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+WrPushLock             0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 53864=1984 63956=1969 68544=1969 25468=1953 30328=1953 68472=16 45356=16 43888=0 9424=0 30940=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  100  ntdll.dll!NtWaitForAlertByThreadId
+   88  CameraRaw.dll!CWinHDCScope::GetDC
+   25  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   11  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   10  CameraRaw.dll!CreateObject
+    4  CameraRaw.dll!zip_source_win32handle_create
+    3  VCRUNTIME140.dll!memmove
+    2  ucrtbase.dll!pow
+    2  ucrtbase.dll!logf
+    1  CameraRaw.dll!AgRedeye_load
+--- system-frame prefix (lock / wait type)
+  103  
+  100  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   25  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+   11  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+    3  VCRUNTIME140.dll!memmove
+    2  ucrtbase.dll!logf < ucrtbase.dll!log1pf
+    2  ucrtbase.dll!pow
+    1  VCRUNTIME140.dll!memchr
+--- first 3 non-system frames (who asked for the lock)
+  100  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   25  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+   13  
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x49788e < CameraRaw.dll!CWinHDCScope::GetDC+0x492cb4 < CameraRaw.dll!CWinHDCScope::GetDC+0x48f48d
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x4de9f2 < CameraRaw.dll!CWinHDCScope::GetDC+0x4eb6e2 < CameraRaw.dll!CWinHDCScope::GetDC+0x4ed170
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x351c00 < CameraRaw.dll!CWinHDCScope::GetDC+0x350d88
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x51c57f < CameraRaw.dll!CWinHDCScope::GetDC+0x55bab5 < CameraRaw.dll!CWinHDCScope::GetDC+0x55c925
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x55cf69 < CameraRaw.dll!CWinHDCScope::GetDC+0x55a787
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x31dae7 < CameraRaw.dll!CWinHDCScope::GetDC+0x4e288b < CameraRaw.dll!CWinHDCScope::GetDC+0x4de9f2
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x320876 < CameraRaw.dll!CWinHDCScope::GetDC+0x4e86e2 < CameraRaw.dll!CWinHDCScope::GetDC+0x4de406
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x4eb2fd < CameraRaw.dll!CWinHDCScope::GetDC+0x4de406 < CameraRaw.dll!CWinHDCScope::GetDC+0x4eb6e2
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x4e5637 < CameraRaw.dll!CWinHDCScope::GetDC+0x4de406
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x514203 < CameraRaw.dll!CWinHDCScope::GetDC+0x50e686 < CameraRaw.dll!CWinHDCScope::GetDC+0x379841
+    1  CameraRaw.dll!CWinHDCScope::GetDC+0x3caf43 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ca915 < CameraRaw.dll!CWinHDCScope::GetDC+0x3e17ac
+--- module chain, top to bottom (collapsed)
+  100  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   45  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   25  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+   21  CameraRaw.dll < ?
+   19  CameraRaw.dll
+   15  CameraRaw.dll < AgKernel.dll
+   11  ntdll.dll < KERNEL32.DLL < ntdll.dll
+    3  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    2  CameraRaw.dll < ? < CameraRaw.dll < ?
+    1  VCRUNTIME140.dll < ? < CameraRaw.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=54% real_work=45%
+--- memory layout
+scan_ms=3626 allocations=63806
+private: allocations=63105 reserve_GB=193.5 commit_GB=105.5 commit_runs=147235
+mapped : allocations=442 commit_GB=12.1
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    264  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     264  avg_runs/alloc=   1.0
+2-16MB                       n=  62545  reserve_GB= 122.46  commit_GB= 104.21  commit_runs=  146431  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.58  commit_runs=     313  avg_runs/alloc=   2.8
+17-64MB                      n=     18  reserve_GB=   0.52  commit_GB=   0.43  commit_runs=      19  avg_runs/alloc=   1.1
+64-256MB                     n=      4  reserve_GB=   0.43  commit_GB=   0.24  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62505 x      2,048 KB   commit_GB=103.88
+    261 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.58
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     15 x      9,216 KB   commit_GB=0.12
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-134813  uptime_min=53.1  cores_last_10s=10.14  private_gb=108.3
+--- thread states
+pid=59708 samples=132 over 6 s threads=280
+total user cores=9.26 kernel cores=0.07 ctx_switches_per_s=6574
+
+  Tid UserCore KernCore CsPerSec Pri States                                                 
+  --- -------- -------- -------- --- ------                                                 
+68544    0.897    0.031      910   7 Running:97% WrAlertByThreadId:2% Ready:1%              
+30328    0.926        0      511   8 Running:92% WrQueue:8%                                 
+65892     0.92        0      476   8 Running:94% WrQueue:5% DeferredReady:1% Standby:1%     
+42548    0.915        0      462   9 Running:92% WrQueue:7% Ready:1%                        
+46224    0.913        0      472   8 Running:94% WrQueue:5% Standby:1%                      
+59336    0.887    0.003      534   9 Running:90% WrAlertByThreadId:9% Ready:1%              
+53072    0.801    0.003      511   8 Running:76% WrQueue:20% WrAlertByThreadId:3% Ready:1%  
+21816    0.796    0.003      537   8 Running:78% WrQueue:20% WrAlertByThreadId:2% Standby:1%
+31580     0.79    0.003      568   8 Running:77% WrQueue:22% WrAlertByThreadId:2%           
+32520    0.783    0.003      643   8 Running:78% WrQueue:20% Standby:1% WrAlertByThreadId:1%
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     61.13%  avg threads in state: 171.17
+UserRequest           17.47%  avg threads in state: 48.92
+WrQueue               17.39%  avg threads in state: 48.68
+Running                3.24%  avg threads in state: 9.08
+WrUserRequest          0.72%  avg threads in state: 2.02
+Ready                  0.02%  avg threads in state: 0.05
+Standby                0.01%  avg threads in state: 0.04
+WrResource             0.01%  avg threads in state: 0.03
+DelayExec              0.00%  avg threads in state: 0.01
+DeferredReady          0.00%  avg threads in state: 0.01
+Executive              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 68544=2031 53072=2031 21816=2016 32520=2016 31580=2016 59336=1938 30328=1391 46224=1391 30240=1234 42548=1109
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  148  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   39  CameraRaw.dll!zip_source_win32handle_create
+   27  CameraRaw.dll!zip_stat_index
+    9  CameraRaw.dll!CreateObject
+    7  VCRUNTIME140.dll!memchr
+    6  VCRUNTIME140.dll!memmove
+    4  ntdll.dll!NtAllocateVirtualMemoryEx
+    4  ntdll.dll!NtFreeVirtualMemory
+    3  CameraRaw.dll!CWinHDCScope::GetDC
+    2  CameraRaw.dll!AgRedeye_load
+--- system-frame prefix (lock / wait type)
+  148  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   80  
+    7  VCRUNTIME140.dll!memchr
+    5  VCRUNTIME140.dll!memmove
+    4  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    3  ntdll.dll!NtFreeVirtualMemory
+    1  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+    1  ntdll.dll!NtFreeVirtualMemory < ntdll.dll!RtlpAllocateHeapInternal < ntdll.dll!RtlpHpAllocWithExceptionProtection < ucrtbase.dll!_malloc_base
+--- first 3 non-system frames (who asked for the lock)
+  148  
+   18  CameraRaw.dll!zip_source_win32handle_create+0x8c8c4b < CameraRaw.dll!AgRedeye_load+0x8eaf37 < CameraRaw.dll!AgRedeye_load+0x743f81
+    3  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x3228e < CameraRaw.dll!zip_stat_init+0x7741d
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x31cbe < CameraRaw.dll!zip_stat_init+0x773f1
+    2  CameraRaw.dll!zip_stat_init+0x321bf < CameraRaw.dll!zip_stat_init+0x7741d < CameraRaw.dll!zip_stat_init+0x61d34
+    2  CameraRaw.dll!CreateObject+0xe3cca < CameraRaw.dll!CreateObject+0x113ac5 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!zip_source_win32handle_create+0x86dbdc < CameraRaw.dll!AgRedeye_load+0x6f4435 < CameraRaw.dll!AgRedeye_load+0x742408
+    2  ?+0xe0
+    2  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x32e2e < CameraRaw.dll!zip_stat_init+0x77449
+    2  CameraRaw.dll!zip_stat_init+0x31bef < CameraRaw.dll!zip_stat_init+0x2d6fe < CameraRaw.dll!zip_stat_init+0x61d2c
+    2  ?+0x460
+    2  CameraRaw.dll!zip_stat_index+0x4dc7a < CameraRaw.dll!zip_stat_init+0x61836 < CameraRaw.dll!AgRedeye_load+0xe6693d
+    1  CameraRaw.dll!zip_stat_index+0x4ec63 < CameraRaw.dll!zip_stat_init+0x31e84 < CameraRaw.dll!zip_stat_init+0x2d6fe
+    1  CameraRaw.dll!zip_stat_init+0x32342 < CameraRaw.dll!zip_stat_init+0x7741d < CameraRaw.dll!zip_stat_init+0x61d34
+--- module chain, top to bottom (collapsed)
+  148  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   37  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   35  CameraRaw.dll < AgKernel.dll
+    7  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  ntdll.dll < ?
+    5  VCRUNTIME140.dll < CameraRaw.dll < AgKernel.dll
+    4  CameraRaw.dll < ?
+    4  CameraRaw.dll
+    1  ntdll.dll < ? < ntdll.dll < ? < ntdll.dll
+    1  ntdll.dll < ucrtbase.dll < CameraRaw.dll < AgKernel.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=59% real_work=40%
+--- memory layout
+scan_ms=4486 allocations=63812
+private: allocations=63111 reserve_GB=193.6 commit_GB=106.2 commit_runs=146997
+mapped : allocations=442 commit_GB=12.1
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    269  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     269  avg_runs/alloc=   1.0
+2-16MB                       n=  62542  reserve_GB= 122.42  commit_GB= 104.66  commit_runs=  146174  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.60  commit_runs=     323  avg_runs/alloc=   2.9
+17-64MB                      n=     20  reserve_GB=   0.56  commit_GB=   0.46  commit_runs=      21  avg_runs/alloc=   1.1
+64-256MB                     n=      6  reserve_GB=   0.59  commit_GB=   0.40  commit_runs=       6  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62505 x      2,048 KB   commit_GB=104.36
+    266 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.60
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     14 x      9,216 KB   commit_GB=0.11
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-135821  uptime_min=63.2  cores_last_10s=4.64  private_gb=106.6
+--- thread states
+pid=59708 samples=196 over 6 s threads=290
+total user cores=0.9 kernel cores=0.15 ctx_switches_per_s=511
+
+  Tid UserCore KernCore CsPerSec Pri States                                  
+  --- -------- -------- -------- --- ------                                  
+68544    0.851    0.146       78   7 Running:100%                            
+50096    0.026        0        3   8 WrAlertByThreadId:97% Running:3%        
+44684     0.01        0       23   8 WrAlertByThreadId:83% DelayExec:17%     
+45356    0.005    0.003      355  10 UserRequest:99% WrResource:1% Running:1%
+68472    0.005        0       11   9 WrAlertByThreadId:100%                  
+ 5320        0        0        2   8 WrQueue:100%                            
+14628        0        0        0   8 WrAlertByThreadId:100%                  
+58000        0        0        0   8 WrAlertByThreadId:100%                  
+ 2572        0        0        0   8 WrQueue:100%                            
+47884        0        0        0   8 WrQueue:100%                            
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     59.19%  avg threads in state: 171.66
+WrQueue               22.76%  avg threads in state: 66.00
+UserRequest           16.88%  avg threads in state: 48.95
+WrUserRequest          0.69%  avg threads in state: 2.00
+Running                0.36%  avg threads in state: 1.04
+DelayExec              0.12%  avg threads in state: 0.35
+WrResource             0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 68544=2047 30328=703 55264=703 30240=703 63956=688 44684=62 38580=0 31096=0 16088=0 58000=0
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  124  ntdll.dll!NtWaitForAlertByThreadId
+   64  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   36  CameraRaw.dll!AgRedeye_load
+   21  VCRUNTIME140.dll!memmove
+    4  CameraRaw.dll!zip_stat_init
+    1  ntdll.dll!NtClose
+--- system-frame prefix (lock / wait type)
+  124  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   64  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   40  
+   17  VCRUNTIME140.dll!memmove
+    4  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+    1  ntdll.dll!NtClose
+--- first 3 non-system frames (who asked for the lock)
+  124  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   64  
+   12  CameraRaw.dll!AgRedeye_load+0xe6193f < CameraRaw.dll!AgRedeye_load+0xaabdbf < CameraRaw.dll!AgRedeye_load+0x93b74d
+    3  CameraRaw.dll!AgRedeye_load+0x66636f < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    3  CameraRaw.dll!AgRedeye_load+0x66638d < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0xe63480 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0xe6345f < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0xa8791b < CameraRaw.dll!AgRedeye_load+0xe8acd9 < CameraRaw.dll!AgRedeye_load+0xa1a0da
+    2  CameraRaw.dll!AgRedeye_load+0x666364 < CameraRaw.dll!AgRedeye_load+0x74234a < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0x66633f < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!AgRedeye_load+0xe634a1 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    1  CameraRaw.dll!AgRedeye_load+0xe63480 < CameraRaw.dll!AgRedeye_load+0x74234a < CameraRaw.dll!AgRedeye_load+0xa15a40
+    1  CameraRaw.dll!AgRedeye_load+0x666345 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    1  CameraRaw.dll!AgRedeye_load+0x66632f < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+--- module chain, top to bottom (collapsed)
+  124  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   64  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   29  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   12  VCRUNTIME140.dll < CameraRaw.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   11  CameraRaw.dll < AgKernel.dll
+    5  VCRUNTIME140.dll < CameraRaw.dll
+    2  VCRUNTIME140.dll < MSVCP140.dll < CameraRaw.dll
+    1  VCRUNTIME140.dll < MSVCP140.dll < ?
+    1  ntdll.dll < ? < ntdll.dll
+    1  VCRUNTIME140.dll < MSVCP140.dll < CameraRaw.dll < ?
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=75% real_work=25%
+--- memory layout
+scan_ms=4987 allocations=63829
+private: allocations=63128 reserve_GB=200.7 commit_GB=112.7 commit_runs=147778
+mapped : allocations=442 commit_GB=12.1
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     75  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      74  avg_runs/alloc=   1.0
+1-2MB                        n=    279  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     279  avg_runs/alloc=   1.0
+2-16MB                       n=  62544  reserve_GB= 122.45  commit_GB= 104.25  commit_runs=  146930  avg_runs/alloc=   2.3
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.56  commit_runs=     332  avg_runs/alloc=   2.9
+17-64MB                      n=     23  reserve_GB=   0.67  commit_GB=   0.56  commit_runs=      24  avg_runs/alloc=   1.0
+64-256MB                     n=      7  reserve_GB=   0.73  commit_GB=   0.53  commit_runs=       7  avg_runs/alloc=   1.0
+>1GB                         n=      6  reserve_GB=  74.78  commit_GB=   6.79  commit_runs=      51  avg_runs/alloc=   8.5
+--- most common exact reserve sizes (private)
+  62505 x      2,048 KB   commit_GB=103.93
+    276 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.56
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     14 x      9,216 KB   commit_GB=0.11
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-140825  uptime_min=73.3  cores_last_10s=10.84  private_gb=109.4
+--- thread states
+pid=59708 samples=104 over 6 s threads=284
+total user cores=9.85 kernel cores=0.2 ctx_switches_per_s=16977
+
+  Tid UserCore KernCore CsPerSec Pri States                                                             
+  --- -------- -------- -------- --- ------                                                             
+45356    0.859    0.044     1350   8 Running:94% Ready:4% WrAlertByThreadId:1% Executive:1%             
+59336    0.893    0.003     1280   8 Running:95% Ready:5%                                               
+68200    0.883        0     1133   8 Running:92% WrQueue:4% Ready:3% WrAlertByThreadId:1%               
+65148    0.875    0.003     1495   8 Running:88% Ready:10% WrQueue:2%                                   
+68544    0.784    0.005     2413   7 Running:82% Ready:16% WrAlertByThreadId:2%                         
+49076    0.709    0.029     1246   8 Running:72% WrQueue:14% Ready:9% WrPushLock:5%                     
+37880    0.716    0.021      914   8 Running:74% WrQueue:13% WrPushLock:6% Ready:4% WrAlertByThreadId:3%
+58232    0.667    0.003     1101   8 Running:67% WrQueue:24% Ready:6% WrPushLock:2% WrAlertByThreadId:1%
+51688    0.587    0.013      999   8 Running:57% WrQueue:30% Ready:7% WrPushLock:5% WrAlertByThreadId:2%
+51652    0.537    0.026     1122   8 Running:52% WrQueue:33% Ready:8% WrPushLock:6% WrAlertByThreadId:2%
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     60.34%  avg threads in state: 171.37
+WrQueue               18.09%  avg threads in state: 51.37
+UserRequest           16.55%  avg threads in state: 47.00
+Running                3.78%  avg threads in state: 10.74
+WrUserRequest          0.70%  avg threads in state: 2.00
+Ready                  0.37%  avg threads in state: 1.06
+WrPushLock             0.15%  avg threads in state: 0.42
+Executive              0.01%  avg threads in state: 0.04
+DelayExec              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 51652=2000 65148=1984 59336=1953 68200=1953 58232=1938 37880=1922 49076=1922 51688=1922 45356=1875 69280=1859
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   66  CameraRaw.dll!zip_source_win32handle_create
+   32  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   31  CameraRaw.dll!CWinHDCScope::GetDC
+   22  CameraRaw.dll!CreateObject
+   19  CameraRaw.dll!AgRedeye_load
+   17  VCRUNTIME140.dll!memmove
+   15  ucrtbase.dll!fdlog
+   13  AgKernel.dll!lua_resume
+    5  ntdll.dll!NtAllocateVirtualMemoryEx
+    4  ucrtbase.dll!_fd_int
+--- system-frame prefix (lock / wait type)
+  161  
+   32  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   15  ucrtbase.dll!fdlog
+   15  VCRUNTIME140.dll!memmove
+    5  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    4  ucrtbase.dll!fdexp < ucrtbase.dll!exp2f
+    4  ucrtbase.dll!_fd_int < ucrtbase.dll!exp2f
+    3  ucrtbase.dll!exp2f
+--- first 3 non-system frames (who asked for the lock)
+   34  
+    5  CameraRaw.dll!zip_source_win32handle_create+0x895a56 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    5  CameraRaw.dll!zip_source_win32handle_create+0x8956fb < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    4  CameraRaw.dll!zip_source_win32handle_create+0x8959ed < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    4  CameraRaw.dll!zip_source_win32handle_create+0x895a1f < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    3  CameraRaw.dll!AgRedeye_load+0xc1acd5 < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    3  CameraRaw.dll!zip_source_win32handle_create+0x86ce27 < CameraRaw.dll!AgRedeye_load+0x6f6bac < CameraRaw.dll!AgRedeye_load+0x743c88
+    3  CameraRaw.dll!zip_source_win32handle_create+0x895680 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8959c0 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    2  CameraRaw.dll!zip_source_win32handle_create+0x8956a7 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    2  AgKernel.dll!lua_resume+0x2bd0 < AgKernel.dll!lua_resume+0x1f13 < AgKernel.dll!lua_resume+0x4528
+    2  ?+0x468
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x57365 < CameraRaw.dll!CreateObject+0x113bbf < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!AgRedeye_load+0xa8791b < CameraRaw.dll!AgRedeye_load+0xe8acd9 < CameraRaw.dll!AgRedeye_load+0xa1a0da
+--- module chain, top to bottom (collapsed)
+  105  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   32  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   23  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   16  CameraRaw.dll < AgKernel.dll
+   13  CameraRaw.dll
+    7  VCRUNTIME140.dll < CameraRaw.dll
+    7  ucrtbase.dll < CameraRaw.dll < AgKernel.dll
+    7  AgKernel.dll < substrate.dll < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    6  ntdll.dll < ?
+    5  CameraRaw.dll < ?
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=13% real_work=87%
+--- memory layout
+scan_ms=7997 allocations=63877
+private: allocations=63144 reserve_GB=194.1 commit_GB=107.3 commit_runs=149835
+mapped : allocations=473 commit_GB=12.6
+image  : allocations=260
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    273  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     273  avg_runs/alloc=   1.0
+2-16MB                       n=  62547  reserve_GB= 122.51  commit_GB= 105.36  commit_runs=  148949  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.73  commit_runs=     358  avg_runs/alloc=   3.2
+17-64MB                      n=     49  reserve_GB=   1.16  commit_GB=   1.04  commit_runs=      50  avg_runs/alloc=   1.0
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62505 x      2,048 KB   commit_GB=104.98
+    270 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.73
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     28 x     17,408 KB   commit_GB=0.44
+     23 x         36 KB   commit_GB=0.00
+     12 x         64 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-141830  uptime_min=83.4  cores_last_10s=10.64  private_gb=107.3
+--- thread states
+pid=59708 samples=153 over 6 s threads=291
+total user cores=9.36 kernel cores=0.18 ctx_switches_per_s=4783
+
+  Tid UserCore KernCore CsPerSec Pri States                                                   
+  --- -------- -------- -------- --- ------                                                   
+55264    0.995        0      292  11 Running:99% WrAlertByThreadId:1%                         
+68544    0.995        0      440   9 Running:99% Standby:1%                                   
+56748    0.995        0      312  10 Running:99% Ready:1%                                     
+50684    0.993        0      293  10 Running:99% WrPageIn:1%                                  
+65148    0.993        0      331   8 Running:100%                                             
+35024    0.848    0.083      295  11 Running:92% WrQueue:5% WrResource:2% WrAlertByThreadId:1%
+16748    0.671        0      241  11 Running:63% WrQueue:36% Ready:1%                         
+56540    0.669        0      268  11 Running:63% WrQueue:36% WrAlertByThreadId:1%             
+13432    0.666        0      218  11 Running:63% WrQueue:37%                                  
+44976    0.661        0      273  11 Running:63% WrQueue:37%                                  
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     59.18%  avg threads in state: 172.22
+WrQueue               20.45%  avg threads in state: 59.50
+UserRequest           16.31%  avg threads in state: 47.46
+Running                3.22%  avg threads in state: 9.36
+WrUserRequest          0.69%  avg threads in state: 2.01
+Executive              0.13%  avg threads in state: 0.37
+WrResource             0.01%  avg threads in state: 0.04
+Ready                  0.00%  avg threads in state: 0.01
+Standby                0.00%  avg threads in state: 0.01
+WrPageIn               0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 50684=2031 65148=2031 55264=2031 56748=2000 44976=2000 68544=2000 16748=1984 64672=1969 13432=1953 56540=1938
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  188  CameraRaw.dll!CWinHDCScope::GetDC
+   21  VCRUNTIME140.dll!memmove
+   13  ntdll.dll!NtWaitForAlertByThreadId
+    6  CameraRaw.dll!CreateObject
+    4  CameraRaw.dll!AgRedeye_load
+    3  ucrtbase.dll!logf
+    2  ntdll.dll!NtFreeVirtualMemory
+    2  ucrtbase.dll!pow
+    1  CameraRaw.dll!zip_source_win32handle_create
+    1  ntdll.dll!RtlpEnterCriticalSectionContended
+--- system-frame prefix (lock / wait type)
+  199  
+   21  VCRUNTIME140.dll!memmove
+    3  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+    2  ucrtbase.dll!logf
+    2  ntdll.dll!NtFreeVirtualMemory
+    2  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection < ntdll.dll!RtlLeaveCriticalSection
+    2  ntdll.dll!NtWaitForAlertByThreadId
+    2  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress
+--- first 3 non-system frames (who asked for the lock)
+   28  CameraRaw.dll!CWinHDCScope::GetDC+0x9431b < CameraRaw.dll!CWinHDCScope::GetDC+0x9533d < CameraRaw.dll!AgRedeye_load+0xa15a40
+    7  
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x4c7c2 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x2a1da6 < CameraRaw.dll!CWinHDCScope::GetDC+0x1fbc78 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f44f4
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x2a1dbe < CameraRaw.dll!CWinHDCScope::GetDC+0x1fbc78 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f44f4
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x3e6917 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ca915
+    2  ?+0x44000 < ?+0x2a8da9b20 < ?+0x1722
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x26fcc < CameraRaw.dll!CWinHDCScope::GetDC+0x783b0 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!CreateObject+0xe45c4 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x3e6766 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ca289
+    2  CameraRaw.dll!CreateObject+0xe45ec < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!CreateObject+0x116a0c
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x31baae
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x532c7d < CameraRaw.dll!CWinHDCScope::GetDC+0x55b92d
+    2  CameraRaw.dll!CWinHDCScope::GetDC+0x3caf43 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ca289 < ?+0x40000000b
+--- module chain, top to bottom (collapsed)
+   98  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   43  CameraRaw.dll < ?
+   33  CameraRaw.dll
+   12  CameraRaw.dll < AgKernel.dll
+    8  ntdll.dll < ?
+    7  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    7  VCRUNTIME140.dll < CameraRaw.dll
+    4  ntdll.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    4  ntdll.dll
+    4  CameraRaw.dll < ntdll.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=5% real_work=94%
+--- memory layout
+scan_ms=4343 allocations=63875
+private: allocations=63141 reserve_GB=193.8 commit_GB=106.9 commit_runs=152801
+mapped : allocations=475 commit_GB=12.6
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    280  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     280  avg_runs/alloc=   1.0
+2-16MB                       n=  62551  reserve_GB= 122.55  commit_GB= 105.16  commit_runs=  151903  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.80  commit_runs=     378  avg_runs/alloc=   3.3
+17-64MB                      n=     34  reserve_GB=   0.82  commit_GB=   0.71  commit_runs=      35  avg_runs/alloc=   1.0
+64-256MB                     n=      4  reserve_GB=   0.40  commit_GB=   0.20  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      48  avg_runs/alloc=   9.6
+--- most common exact reserve sizes (private)
+  62505 x      2,048 KB   commit_GB=104.74
+    277 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.80
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     19 x     17,408 KB   commit_GB=0.30
+     15 x     13,312 KB   commit_GB=0.18
+
+##### SNAPSHOT 20261206-142833  uptime_min=93.4  cores_last_10s=9.58  private_gb=107.4
+--- thread states
+pid=59708 samples=113 over 6 s threads=279
+total user cores=8.38 kernel cores=0.03 ctx_switches_per_s=14977
+
+  Tid UserCore KernCore CsPerSec Pri States                                               
+  --- -------- -------- -------- --- ------                                               
+50688     0.88    0.005     1336   8 Running:90% Ready:6% WrAlertByThreadId:3% WrQueue:1% 
+38036    0.877    0.003     1292   8 Running:81% Ready:19% WrQueue:1%                     
+59336    0.869    0.008     1412   8 Running:88% Ready:11% WrAlertByThreadId:1%           
+13712    0.864        0     1380   8 Running:86% Ready:12% WrAlertByThreadId:2%           
+65048    0.851    0.005     1436   8 Running:84% Ready:15% WrQueue:1%                     
+26632    0.851        0     1620   8 Running:84% Ready:13% WrAlertByThreadId:3%           
+52096    0.851        0     1263   8 Running:91% Ready:9%                                 
+54960    0.833        0     1178   8 Running:84% Ready:15% WrQueue:1%                     
+68224    0.703    0.005     1086   8 Running:68% WrQueue:19% Ready:9% WrAlertByThreadId:4%
+68544    0.605    0.003     2190   7 Running:64% Ready:33% Standby:2% WrAlertByThreadId:2%
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     61.68%  avg threads in state: 172.08
+UserRequest           17.19%  avg threads in state: 47.96
+WrQueue               16.85%  avg threads in state: 47.01
+Running                3.01%  avg threads in state: 8.39
+WrUserRequest          0.73%  avg threads in state: 2.03
+Ready                  0.55%  avg threads in state: 1.52
+Standby                0.01%  avg threads in state: 0.02
+--- stacks
+hot threads (ms CPU in 2 s): 54960=2031 65048=2031 52096=2031 59336=2000 68544=1984 38036=1984 26632=1984 13712=1969 68224=1969 50688=1953
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   89  CameraRaw.dll!zip_source_win32handle_create
+   51  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   32  CameraRaw.dll!zip_stat_index
+   13  VCRUNTIME140.dll!memmove
+   10  CameraRaw.dll!CreateObject
+   10  ntdll.dll!NtAllocateVirtualMemoryEx
+    9  CameraRaw.dll!AgRedeye_load
+    8  ucrtbase.dll!fdexp
+    6  ucrtbase.dll!fdlog
+    6  CameraRaw.dll!CWinHDCScope::GetDC
+--- system-frame prefix (lock / wait type)
+  147  
+   51  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   13  VCRUNTIME140.dll!memmove
+    8  ucrtbase.dll!fdexp < ucrtbase.dll!exp2f
+    7  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpEnvAllocVA
+    6  ucrtbase.dll!fdlog
+    5  VCRUNTIME140.dll!memchr
+    5  ucrtbase.dll!exp2f
+--- first 3 non-system frames (who asked for the lock)
+   51  
+    5  CameraRaw.dll!zip_source_win32handle_create+0x895a1f < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    4  CameraRaw.dll!zip_source_win32handle_create+0x8956a7 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    4  CameraRaw.dll!zip_source_win32handle_create+0x86ce27 < CameraRaw.dll!AgRedeye_load+0x6f6bac < CameraRaw.dll!AgRedeye_load+0x743c88
+    4  CameraRaw.dll!zip_source_win32handle_create+0x8c3e8a < CameraRaw.dll!AgRedeye_load+0xdd4d53 < CameraRaw.dll!AgRedeye_load+0x743c88
+    3  ?+0x469
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8959ed < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8c3e8f < CameraRaw.dll!AgRedeye_load+0xdd4d53 < CameraRaw.dll!AgRedeye_load+0x743c88
+    3  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x31cbe < CameraRaw.dll!zip_stat_init+0x2d6fe
+    3  CameraRaw.dll!zip_source_win32handle_create+0x895a56 < CameraRaw.dll!AgRedeye_load+0x735a73 < CameraRaw.dll!AgRedeye_load+0x72dae0
+    3  CameraRaw.dll!CreateObject+0xe45d8 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!zip_source_win32handle_create+0x8c3e85 < CameraRaw.dll!AgRedeye_load+0xdd4d53 < CameraRaw.dll!AgRedeye_load+0x743c88
+    2  CameraRaw.dll!zip_stat_index+0x4ec8a < CameraRaw.dll!zip_stat_init+0x32454 < CameraRaw.dll!zip_stat_init+0x7741d
+    2  CameraRaw.dll!zip_stat_index+0x4dc7a < CameraRaw.dll!zip_stat_init+0x61836 < CameraRaw.dll!AgRedeye_load+0xe6693d
+--- module chain, top to bottom (collapsed)
+   94  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   51  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   36  CameraRaw.dll < AgKernel.dll
+   16  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   12  CameraRaw.dll
+   10  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    8  ntdll.dll < ?
+    4  CameraRaw.dll < ?
+    4  VCRUNTIME140.dll < CameraRaw.dll < AgKernel.dll
+    2  ucrtbase.dll < CameraRaw.dll < AgKernel.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=2% other_wait=21% real_work=78%
+--- memory layout
+scan_ms=5543 allocations=63934
+private: allocations=63201 reserve_GB=194.1 commit_GB=107.1 commit_runs=148578
+mapped : allocations=474 commit_GB=12.6
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    269  reserve_GB=   0.26  commit_GB=   0.02  commit_runs=     269  avg_runs/alloc=   1.0
+2-16MB                       n=  62615  reserve_GB= 122.74  commit_GB= 105.21  commit_runs=  147700  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.77  commit_runs=     361  avg_runs/alloc=   3.2
+17-64MB                      n=     41  reserve_GB=   0.92  commit_GB=   0.81  commit_runs=      42  avg_runs/alloc=   1.0
+64-256MB                     n=      4  reserve_GB=   0.43  commit_GB=   0.24  commit_runs=       4  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62564 x      2,048 KB   commit_GB=104.73
+    266 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.77
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     27 x     17,408 KB   commit_GB=0.42
+     23 x         36 KB   commit_GB=0.00
+     15 x     13,312 KB   commit_GB=0.18
+
+##### SNAPSHOT 20261206-143835  uptime_min=103.4  cores_last_10s=9.35  private_gb=107.5
+--- thread states
+pid=59708 samples=113 over 6 s threads=282
+total user cores=9.62 kernel cores=0.03 ctx_switches_per_s=10223
+
+  Tid UserCore KernCore CsPerSec Pri States                                               
+  --- -------- -------- -------- --- ------                                               
+61912    0.969    0.008      808   8 Running:99% Ready:1%                                 
+55264    0.966        0      817   9 Running:97% WrAlertByThreadId:2% Ready:1%            
+58008    0.961    0.003      761   8 Running:97% WrQueue:2% Ready:1%                      
+15440    0.956    0.005      845   8 Running:97% WrQueue:2% Ready:1%                      
+17816    0.961        0      999   8 Running:96% WrQueue:2% Ready:2%                      
+13712    0.956    0.005      761   8 Running:97% WrQueue:2% Ready:1%                      
+57288    0.958    0.003      897   8 Running:99% Ready:1%                                 
+61140    0.958    0.003      815   8 Running:97% WrAlertByThreadId:3%                     
+63992    0.953        0      984   8 Running:96% WrAlertByThreadId:3% Ready:2%            
+68544     0.93        0     2013   8 Running:88% WrAlertByThreadId:5% Ready:5% WrPageIn:1%
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     61.38%  avg threads in state: 173.09
+WrQueue               17.40%  avg threads in state: 49.06
+UserRequest           16.99%  avg threads in state: 47.91
+Running                3.45%  avg threads in state: 9.73
+WrUserRequest          0.72%  avg threads in state: 2.02
+Ready                  0.05%  avg threads in state: 0.14
+WrResource             0.01%  avg threads in state: 0.03
+WrPageIn               0.00%  avg threads in state: 0.01
+DelayExec              0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 15440=2047 61912=2047 58008=2047 17816=2047 13712=2031 68544=1797 61140=1406 63992=1359 57288=516 26632=500
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   58  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   40  VCRUNTIME140.dll!memmove
+   38  CameraRaw.dll!zip_source_win32handle_create
+   33  CameraRaw.dll!CreateObject
+   22  CameraRaw.dll!zip_stat_index
+   17  CameraRaw.dll!AgRedeye_load
+   17  ucrtbase.dll!fdlog
+   10  CameraRaw.dll!CWinHDCScope::GetDC
+    5  ntdll.dll!NtFreeVirtualMemory
+    4  ntdll.dll!NtWaitForAlertByThreadId
+--- system-frame prefix (lock / wait type)
+  120  
+   58  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   37  VCRUNTIME140.dll!memmove
+   17  ucrtbase.dll!fdlog
+    3  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+    3  ntdll.dll!NtFreeVirtualMemory < ntdll.dll!RtlpHpVaMgrRangeFree < ntdll.dll!RtlpHpVaMgrCtxFree < ntdll.dll!RtlpHpFreeVA < ntdll.dll!RtlpHpLargeFree < ntdll.dll!RtlpFreeHeapInternal < ntdll.dll!RtlpHpFreeWithExceptionProtection < ntdll.dll!RtlFreeHeap < ucrtbase.dll!_free_base
+    2  ntdll.dll!NtFreeVirtualMemory
+    2  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+--- first 3 non-system frames (who asked for the lock)
+   61  
+   13  CameraRaw.dll!AgRedeye_load+0x733e28 < CameraRaw.dll!AgRedeye_load+0x7318fd < CameraRaw.dll!AgRedeye_load+0x7317bc
+    8  CameraRaw.dll!zip_source_win32handle_create+0x86ce27 < CameraRaw.dll!AgRedeye_load+0x6f6bac < CameraRaw.dll!AgRedeye_load+0x743c88
+    5  CameraRaw.dll!CreateObject+0x8d88e < CameraRaw.dll!zip_source_win32handle_create+0x88f177 < CameraRaw.dll!AgRedeye_load+0x64271d
+    3  CameraRaw.dll!zip_source_win32handle_create+0x891423 < CameraRaw.dll!AgRedeye_load+0x733ba0 < CameraRaw.dll!AgRedeye_load+0x731bee
+    3  CameraRaw.dll!zip_stat_index+0x4ec84 < CameraRaw.dll!zip_stat_init+0x32e2e < CameraRaw.dll!zip_stat_init+0x77449
+    3  CameraRaw.dll!zip_stat_index+0x4d661 < CameraRaw.dll!zip_stat_index+0x4dd4e < CameraRaw.dll!zip_stat_init+0x61836
+    3  CameraRaw.dll!zip_source_win32handle_create+0x8c1526 < CameraRaw.dll!AgRedeye_load+0x669f1f < CameraRaw.dll!AgRedeye_load+0x743c88
+    2  CameraRaw.dll!zip_stat_index+0x4d2fa < CameraRaw.dll!zip_stat_index+0x4dd21 < CameraRaw.dll!zip_stat_init+0x61836
+    2  CameraRaw.dll!zip_stat_index+0x4d54b < CameraRaw.dll!zip_stat_index+0x4dd4e < CameraRaw.dll!zip_stat_init+0x61836
+    2  CameraRaw.dll!CreateObject+0xe45ec < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    2  CameraRaw.dll!AgRedeye_load+0xc1aa7c < CameraRaw.dll!AgRedeye_load+0x743c88 < CameraRaw.dll!AgRedeye_load+0xa15a40
+    2  CameraRaw.dll!CreateObject+0xe463e < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xc15439
+    2  CameraRaw.dll!zip_source_win32handle_create+0x8c152b < CameraRaw.dll!AgRedeye_load+0x669f1f < CameraRaw.dll!AgRedeye_load+0x743c88
+--- module chain, top to bottom (collapsed)
+   96  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   58  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   18  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   11  CameraRaw.dll < AgKernel.dll
+    9  CameraRaw.dll < ?
+    7  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  VCRUNTIME140.dll < CameraRaw.dll < ? < CameraRaw.dll < ?
+    5  VCRUNTIME140.dll < CameraRaw.dll
+    4  VCRUNTIME140.dll < ? < CameraRaw.dll
+    4  CameraRaw.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=1% other_wait=25% real_work=74%
+--- memory layout
+scan_ms=5969 allocations=63962
+private: allocations=63216 reserve_GB=194.3 commit_GB=107.2 commit_runs=148295
+mapped : allocations=487 commit_GB=12.9
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    271  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     271  avg_runs/alloc=   1.0
+2-16MB                       n=  62620  reserve_GB= 122.79  commit_GB= 105.12  commit_runs=  147406  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.82  commit_runs=     362  avg_runs/alloc=   3.2
+17-64MB                      n=     50  reserve_GB=   1.16  commit_GB=   1.05  commit_runs=      51  avg_runs/alloc=   1.0
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      49  avg_runs/alloc=   9.8
+--- most common exact reserve sizes (private)
+  62564 x      2,048 KB   commit_GB=104.59
+    268 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.82
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     28 x     17,408 KB   commit_GB=0.44
+     25 x     13,312 KB   commit_GB=0.29
+     23 x         36 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-144836  uptime_min=113.5  cores_last_10s=0.30  private_gb=107.4
+idle (under 0.5 cores): thread and stack sampling skipped
+
+##### SNAPSHOT 20261206-145839  uptime_min=123.5  cores_last_10s=4.71  private_gb=107.9
+--- thread states
+pid=59708 samples=103 over 6 s threads=278
+total user cores=4.83 kernel cores=0.01 ctx_switches_per_s=2715
+
+  Tid UserCore KernCore CsPerSec Pri States                                                   
+  --- -------- -------- -------- --- ------                                                   
+63836    0.968    0.003      730   8 Running:96% WrAlertByThreadId:2% Ready:2%                
+43864    0.942        0      406   8 Running:94% WrQueue:5% Ready:1%                          
+68588    0.939        0      376   9 Running:95% WrQueue:5%                                   
+68572    0.931        0      426   8 Running:94% WrQueue:5% Standby:1%                        
+65928    0.931        0      329   9 Running:96% WrQueue:4%                                   
+50096    0.052        0       24   8 WrAlertByThreadId:95% Running:5%                         
+68544    0.029    0.003       11   8 WrAlertByThreadId:98% Running:2%                         
+44684    0.018    0.003        9   8 WrAlertByThreadId:98% Running:2%                         
+45356     0.01    0.003      346  10 UserRequest:94% Running:2% WrResource:2% WrUserRequest:2%
+68472    0.005        0        6   9 WrAlertByThreadId:99% Running:1%                         
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     62.20%  avg threads in state: 172.92
+WrQueue               18.04%  avg threads in state: 50.16
+UserRequest           17.24%  avg threads in state: 47.93
+Running                1.76%  avg threads in state: 4.89
+WrUserRequest          0.73%  avg threads in state: 2.02
+Ready                  0.01%  avg threads in state: 0.04
+WrResource             0.01%  avg threads in state: 0.02
+DelayExec              0.00%  avg threads in state: 0.01
+Standby                0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 63836=2000 68572=1875 68588=1781 43864=1688 65928=1641 45356=62 16156=31 44684=16 68544=16 52948=16
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+   61  ntdll.dll!NtWaitForAlertByThreadId
+   54  CameraRaw.dll!zip_source_win32handle_create
+   33  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   30  VCRUNTIME140.dll!memmove
+   24  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   20  CameraRaw.dll!AgRedeye_load
+   16  CameraRaw.dll!CreateObject
+    5  ucrtbase.dll!floorf
+    2  AgKernel.dll!lua_resume
+    1  ntdll.dll!NtAlertThreadByThreadId
+--- system-frame prefix (lock / wait type)
+   93  
+   48  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   33  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+   26  VCRUNTIME140.dll!memmove
+   24  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+    6  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!TppBarrierAdjust < ntdll.dll!TppWorkWait < ntdll.dll!TpWaitForWork
+    5  ucrtbase.dll!floorf
+    4  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlpWaitOnAddressWithTimeout < ntdll.dll!RtlpWaitOnAddress < ntdll.dll!RtlpWaitOnCriticalSection < ntdll.dll!RtlpEnterCriticalSectionContended < ntdll.dll!RtlEnterCriticalSection
+--- first 3 non-system frames (who asked for the lock)
+   48  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   36  
+   24  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+    6  CameraRaw.dll!AgRedeye_load+0xcc31d6 < CameraRaw.dll!AgRedeye_load+0xa15085 < CameraRaw.dll!AgRedeye_load+0xa152fc
+    5  CameraRaw.dll!AgRedeye_load+0x415b5e < CameraRaw.dll!AgRedeye_load+0x6428ca < CameraRaw.dll!AgRedeye_load+0x743d00
+    4  CameraRaw.dll!CreateObject+0xb8068 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    4  CameraRaw.dll!zip_source_win32handle_create+0x88f656 < CameraRaw.dll!AgRedeye_load+0x642d2e < CameraRaw.dll!AgRedeye_load+0x743d00
+    4  CameraRaw.dll!CreateObject+0xe45c4 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+    3  CameraRaw.dll!zip_source_win32handle_create+0x88f593 < CameraRaw.dll!AgRedeye_load+0x642d2e < CameraRaw.dll!AgRedeye_load+0x743d00
+    3  CameraRaw.dll!CWinHDCScope::GetDC+0x9824d < CameraRaw.dll!CWinHDCScope::GetDC+0xda24 < CameraRaw.dll!AgRedeye_load+0xe8a0a6
+    3  CameraRaw.dll!AgRedeye_load+0x4160c0 < CameraRaw.dll!AgRedeye_load+0x642d91 < CameraRaw.dll!AgRedeye_load+0x743d00
+    3  CameraRaw.dll!CreateObject+0xb7f95 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    2  CameraRaw.dll!zip_source_win32handle_create+0x85805d < CameraRaw.dll!CreateObject+0xb7f95 < CameraRaw.dll!CreateObject+0xb4725
+    2  CameraRaw.dll!CreateObject+0x1ea68 < CameraRaw.dll!CreateObject+0x1c650 < CameraRaw.dll!AgRedeye_load+0x743c88
+--- module chain, top to bottom (collapsed)
+   67  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   48  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   33  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   24  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+   12  CameraRaw.dll < AgKernel.dll
+    7  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    5  ntdll.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    5  CameraRaw.dll < ?
+    4  VCRUNTIME140.dll < ?
+    4  CameraRaw.dll
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=0% other_wait=47% real_work=53%
+--- memory layout
+scan_ms=11182 allocations=64371
+private: allocations=63626 reserve_GB=195 commit_GB=107 commit_runs=149068
+mapped : allocations=486 commit_GB=12.9
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    277  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     277  avg_runs/alloc=   1.0
+2-16MB                       n=  63027  reserve_GB= 123.61  commit_GB= 105.25  commit_runs=  148186  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    118  reserve_GB=   1.84  commit_GB=   0.76  commit_runs=     358  avg_runs/alloc=   3.0
+17-64MB                      n=     42  reserve_GB=   0.96  commit_GB=   0.85  commit_runs=      43  avg_runs/alloc=   1.0
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      48  avg_runs/alloc=   9.6
+--- most common exact reserve sizes (private)
+  62969 x      2,048 KB   commit_GB=104.69
+    274 x      1,024 KB   commit_GB=0.02
+    118 x     16,384 KB   commit_GB=0.76
+     42 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     27 x     17,408 KB   commit_GB=0.42
+     25 x     13,312 KB   commit_GB=0.29
+     23 x         36 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-150842  uptime_min=133.6  cores_last_10s=0.92  private_gb=107.3
+--- thread states
+pid=59708 samples=103 over 6 s threads=283
+total user cores=1.72 kernel cores=0.01 ctx_switches_per_s=1754
+
+  Tid UserCore KernCore CsPerSec Pri States                                                
+  --- -------- -------- -------- --- ------                                                
+57616    0.251        0      186   8 WrQueue:75% Running:23% Ready:2%                      
+69216    0.228    0.003      175   8 WrQueue:78% Running:20% Ready:2%                      
+68224    0.179        0       56   9 WrQueue:82% Running:15% Ready:4%                      
+17516     0.14        0       75   8 WrQueue:71% Ready:18% Running:11%                     
+13444     0.14        0      102   8 WrQueue:73% Running:17% Ready:11%                     
+69484    0.137        0       67   8 WrQueue:70% Ready:16% Running:14% WrAlertByThreadId:1%
+57864    0.122        0       40   8 WrQueue:70% Ready:17% Running:14%                     
+59596    0.122        0       78   8 WrQueue:81% Ready:11% Running:9%                      
+52948    0.119        0       99   9 WrQueue:68% Ready:17% Running:13% WrAlertByThreadId:3%
+63992    0.104        0       88   8 WrQueue:72% Ready:19% Running:9%                      
+
+
+
+--- whole-process state histogram (share of all thread-samples)
+WrAlertByThreadId     63.42%  avg threads in state: 174.08
+UserRequest           17.40%  avg threads in state: 47.77
+WrQueue               16.08%  avg threads in state: 44.14
+Ready                  1.32%  avg threads in state: 3.63
+Running                1.03%  avg threads in state: 2.82
+WrUserRequest          0.73%  avg threads in state: 2.00
+WrResource             0.01%  avg threads in state: 0.03
+DelayExec              0.00%  avg threads in state: 0.01
+WrLpcReply             0.00%  avg threads in state: 0.01
+WrPushLock             0.00%  avg threads in state: 0.01
+--- stacks
+hot threads (ms CPU in 2 s): 2632=1562 17516=1281 68224=1281 57896=1141 52948=1000 67556=969 63036=953 69208=906 63992=875 64456=828
+samples=250 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  118  ntdll.dll!NtWaitForWorkViaWorkerFactory
+   53  CameraRaw.dll!CreateObject
+   27  CameraRaw.dll!zip_source_win32handle_create
+   25  CameraRaw.dll!AgRedeye_load
+   15  VCRUNTIME140.dll!memmove
+    4  ucrtbase.dll!sinf
+    4  ntdll.dll!NtAllocateVirtualMemoryEx
+    2  ucrtbase.dll!floorf
+    1  ucrtbase.dll!cosf
+    1  MSVCP140.dll!Mtx_lock
+--- system-frame prefix (lock / wait type)
+  118  ntdll.dll!NtWaitForWorkViaWorkerFactory < ntdll.dll!TppWorkerThread < KERNEL32.DLL!BaseThreadInitThunk < ntdll.dll!RtlUserThreadStart
+  105  
+   12  VCRUNTIME140.dll!memmove
+    4  ucrtbase.dll!sinf
+    3  VCRUNTIME140.dll!memmove < MSVCP140.dll!Mtx_unlock
+    2  ntdll.dll!NtAllocateVirtualMemoryEx < ntdll.dll!RtlpHpAllocVA < ntdll.dll!RtlpHpLargeAlloc < ntdll.dll!RtlpAllocateHeapInternal < ntdll.dll!RtlpHpAllocWithExceptionProtection < ucrtbase.dll!_malloc_base
+    2  ucrtbase.dll!floorf
+    1  MSVCP140.dll!Mtx_lock
+--- first 3 non-system frames (who asked for the lock)
+  118  
+   17  CameraRaw.dll!CreateObject+0x8e5bc < CameraRaw.dll!zip_source_win32handle_create+0x88ff1b < CameraRaw.dll!AgRedeye_load+0x642d2e
+    8  CameraRaw.dll!CreateObject+0x8e5c0 < CameraRaw.dll!zip_source_win32handle_create+0x88ff1b < CameraRaw.dll!AgRedeye_load+0x642d2e
+    6  CameraRaw.dll!CreateObject+0x8e5b6 < CameraRaw.dll!zip_source_win32handle_create+0x88ff1b < CameraRaw.dll!AgRedeye_load+0x642d2e
+    3  CameraRaw.dll!CreateObject+0xb7fde < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!CreateObject+0xb7f95 < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!CreateObject+0xa49c6 < CameraRaw.dll!AgRedeye_load+0xea2b98 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    3  CameraRaw.dll!AgRedeye_load+0xa86ea4 < CameraRaw.dll!AgRedeye_load+0xa85abf < CameraRaw.dll!CTJPEGWarningHandler::operator=+0x6ac
+    3  CameraRaw.dll!AgRedeye_load+0xa8791b < CameraRaw.dll!AgRedeye_load+0xe8acd9 < CameraRaw.dll!AgRedeye_load+0xa1a0da
+    2  CameraRaw.dll!CreateObject+0xb805b < CameraRaw.dll!CreateObject+0xb4725 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    2  ?+0xfb2fe918 < ?+0xfb2fe928 < ?+0x1b000000090
+    2  CameraRaw.dll!AgRedeye_load+0x415c18 < CameraRaw.dll!AgRedeye_load+0x6428ca < CameraRaw.dll!AgRedeye_load+0x743d00
+    2  CameraRaw.dll!CreateObject+0xa49bb < CameraRaw.dll!AgRedeye_load+0xea2b98 < CameraRaw.dll!AgRedeye_load+0x642ae1
+    2  CameraRaw.dll!CreateObject+0xe4600 < CameraRaw.dll!CreateObject+0x113b55 < CameraRaw.dll!AgRedeye_load+0xa1a3a5
+--- module chain, top to bottom (collapsed)
+  118  ntdll.dll < KERNEL32.DLL < ntdll.dll
+   95  CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    6  ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    4  VCRUNTIME140.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    4  VCRUNTIME140.dll < ?
+    3  ntdll.dll < ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+    2  VCRUNTIME140.dll < MSVCP140.dll < CameraRaw.dll < ?
+    2  VCRUNTIME140.dll < CameraRaw.dll
+    2  CameraRaw.dll < ?
+    2  CameraRaw.dll < ? < MSVCP140.dll < ?
+ALLOC_SUMMARY samples=250 waiting_in_allocator=0% running_in_allocator=1% other_wait=47% real_work=52%
+--- memory layout
+scan_ms=5944 allocations=64375
+private: allocations=63630 reserve_GB=195.2 commit_GB=107.2 commit_runs=149139
+mapped : allocations=486 commit_GB=12.9
+image  : allocations=259
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     73  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      72  avg_runs/alloc=   1.0
+1-2MB                        n=    272  reserve_GB=   0.27  commit_GB=   0.02  commit_runs=     272  avg_runs/alloc=   1.0
+2-16MB                       n=  63040  reserve_GB= 123.80  commit_GB= 105.44  commit_runs=  148247  avg_runs/alloc=   2.4
+16-17MB (heap segment size)  n=    113  reserve_GB=   1.77  commit_GB=   0.71  commit_runs=     372  avg_runs/alloc=   3.3
+17-64MB                      n=     43  reserve_GB=   1.00  commit_GB=   0.89  commit_runs=      44  avg_runs/alloc=   1.0
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      48  avg_runs/alloc=   9.6
+--- most common exact reserve sizes (private)
+  62969 x      2,048 KB   commit_GB=104.69
+    269 x      1,024 KB   commit_GB=0.02
+    113 x     16,384 KB   commit_GB=0.71
+     41 x          4 KB   commit_GB=0.00
+     37 x        320 KB   commit_GB=0.00
+     27 x     17,408 KB   commit_GB=0.42
+     25 x     13,312 KB   commit_GB=0.29
+     23 x         36 KB   commit_GB=0.00
+
+##### SNAPSHOT 20261206-151848  uptime_min=143.7  cores_last_10s=0.06  private_gb=108.1
+idle (under 0.5 cores): thread and stack sampling skipped

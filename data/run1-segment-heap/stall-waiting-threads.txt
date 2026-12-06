@@ -1,0 +1,23 @@
+--- threads waiting in WaitForSingleObjectEx called from CameraRaw (full stacks)
+TID 54260:
+    0 ntdll!NtWaitForSingleObject+0x14
+    1 KERNELBASE!WaitForSingleObjectEx+0x8e
+    2 CameraRaw!CR2+0xe6fce4
+    3 CameraRaw!CR2+0xa139e8
+    4 CameraRaw!CR+0x97c51
+    5 ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x42
+    6 KERNEL32!BaseThreadInitThunk+0x14
+    7 ntdll!RtlUserThreadStart+0x21
+TID 45832:
+    0 ntdll!NtWaitForSingleObject+0x14
+    1 KERNELBASE!WaitForSingleObjectEx+0x8e
+    2 CameraRaw!CR2+0xe6fce4
+    3 CameraRaw!CR2+0xa139e8
+    4 CameraRaw!CR+0x97c51
+    5 ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x42
+    6 KERNEL32!BaseThreadInitThunk+0x14
+    7 ntdll!RtlUserThreadStart+0x21
+--- CameraRaw condition-variable waiters: distinct call sites (first 4 CameraRaw frames)
+  1  CameraRaw!CR5+0x857c60 < CameraRaw!CR2+0x9587f < CameraRaw!CR2+0x145144 < CameraRaw!CR2+0x27f17c  ...bottom: CameraRaw!CR2+0x2078e9 < ucrtbase!thread_start<unsigned int (__cdecl*)(void *),1>+0x42
+--- threads whose stack contains both AgKernel/substrate and CameraRaw
+0

@@ -1,0 +1,69 @@
+=== CPU samples, Lightroom, fast state ===
+--- Modules by Exclusive Hits (module | hits | percent)
+CameraRaw.dll | 59768 | 68.48%
+vcruntime140.dll | 10190 | 11.67%
+ntkrnlmp.exe | 9132 | 10.46%
+ucrtbase.dll | 2618 | 3.00%
+AgKernel.dll | 1910 | 2.19%
+ntdll.dll | 1446 | 1.66%
+MFC140U.DLL | 453 | 0.52%
+win32kfull.sys | 282 | 0.32%
+win32kbase.sys | 204 | 0.23%
+user32.dll | 166 | 0.19%
+--- Functions by Exclusive Hits (function | inclusive | total% | exclusive)
+CameraRaw.dll!***unknown*** | 5317 | 6.09% | 5325
+CameraRaw.dll!***unknown*** | 1364 | 1.56% | 1368
+vcruntime140.dll!***unknown*** | 1318 | 1.51% | 1323
+vcruntime140.dll!***unknown*** | 1276 | 1.46% | 2209
+vcruntime140.dll!***unknown*** | 1238 | 1.42% | 1241
+CameraRaw.dll!***unknown*** | 1036 | 1.19% | 1045
+ucrtbase.dll!floorf | 1012 | 1.16% | 1012
+ntkrnlmp.exe!KiPageFault | 888 | 1.02% | 4357
+CameraRaw.dll!***unknown*** | 787 | 0.90% | 792
+CameraRaw.dll!***unknown*** | 707 | 0.81% | 709
+CameraRaw.dll!***unknown*** | 611 | 0.70% | 613
+CameraRaw.dll!***unknown*** | 572 | 0.66% | 574
+ucrtbase.dll!pow | 518 | 0.59% | 520
+vcruntime140.dll!***unknown*** | 517 | 0.59% | 521
+ntkrnlmp.exe!MiLockPageTableInternal | 496 | 0.57% | 507
+CameraRaw.dll!***unknown*** | 489 | 0.56% | 492
+CameraRaw.dll!***unknown*** | 433 | 0.50% | 436
+ucrtbase.dll!logf | 425 | 0.49% | 427
+CameraRaw.dll!***unknown*** | 421 | 0.48% | 421
+CameraRaw.dll!***unknown*** | 418 | 0.48% | 418
+=== Context switches (blocking), Lightroom, fast state ===
+--- Functions by UniInclusive Hits (function | inclusive | total%)
+ntkrnlmp.exe!SwapContext | 87873 | 100.00%
+ntdll.dll!RtlUserThreadStart | 86545 | 98.49%
+kernel32.dll!BaseThreadInitThunk | 86542 | 98.49%
+ntkrnlmp.exe!KiSwapContext | 62431 | 71.05%
+ntkrnlmp.exe!KiSystemServiceCopyEnd | 60796 | 69.19%
+CameraRaw.dll!***unknown*** | 60716 | 69.10%
+CameraRaw.dll!***unknown*** | 60711 | 69.09%
+ntkrnlmp.exe!KiSwapThread | 59108 | 67.27%
+ntkrnlmp.exe!KiCommitThreadWait | 59108 | 67.27%
+ntdll.dll!TppWorkerThread | 43156 | 49.11%
+ntdll.dll!TppWorkpExecuteCallback | 42222 | 48.05%
+ntkrnlmp.exe!NtWaitForAlertByThreadId | 34334 | 39.07%
+ntkrnlmp.exe!KeWaitForAlertByThreadId | 34334 | 39.07%
+ntdll.dll!ZwWaitForAlertByThreadId | 34327 | 39.06%
+AgKernel.dll!***unknown*** | 31322 | 35.64%
+AgKernel.dll!***unknown*** | 31321 | 35.64%
+AgKernel.dll!***unknown*** | 31321 | 35.64%
+AgKernel.dll!***unknown*** | 31320 | 35.64%
+AgKernel.dll!***unknown*** | 31313 | 35.63%
+AgKernel.dll!***unknown*** | 31233 | 35.54%
+ntdll.dll!RtlEnterCriticalSection | 30916 | 35.18%
+CameraRaw.dll!***unknown*** | 30901 | 35.17%
+ntdll.dll!RtlpEnterCriticalSectionContended | 30891 | 35.15%
+ntdll.dll!RtlpWaitOnAddress | 30862 | 35.12%
+ntdll.dll!RtlpWaitOnAddressWithTimeout | 30860 | 35.12%
+ntdll.dll!RtlpWaitOnCriticalSection | 30822 | 35.08%
+CameraRaw.dll!***unknown*** | 30749 | 34.99%
+CameraRaw.dll!***unknown*** | 30080 | 34.23%
+CameraRaw.dll!***unknown*** | 29533 | 33.61%
+AgKernel.dll!***unknown*** | 28873 | 32.86%
+CameraRaw.dll!***unknown*** | 27088 | 30.83%
+CameraRaw.dll!***unknown*** | 27006 | 30.73%
+ntkrnlmp.exe!KxDispatchInterrupt | 25437 | 28.95%
+ntkrnlmp.exe!KiDpcInterrupt | 25298 | 28.79%

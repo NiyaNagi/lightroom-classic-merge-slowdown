@@ -1,0 +1,22 @@
+scan_ms=3174 allocations=8679
+private: allocations=7954 reserve_GB=181.4 commit_GB=106.6 commit_runs=32753
+mapped : allocations=468 commit_GB=13
+image  : allocations=257
+--- private allocations by reserve size
+<64KB                        n=     81  reserve_GB=   0.00  commit_GB=   0.00  commit_runs=      81  avg_runs/alloc=   1.0
+64KB-1MB                     n=     77  reserve_GB=   0.02  commit_GB=   0.01  commit_runs=      76  avg_runs/alloc=   1.0
+1-2MB                        n=    364  reserve_GB=   0.38  commit_GB=   0.14  commit_runs=     388  avg_runs/alloc=   1.1
+2-16MB                       n=   7371  reserve_GB= 111.42  commit_GB= 105.15  commit_runs=   32116  avg_runs/alloc=   4.4
+16-17MB (heap segment size)  n=     30  reserve_GB=   0.47  commit_GB=   0.47  commit_runs=      30  avg_runs/alloc=   1.0
+17-64MB                      n=     23  reserve_GB=   0.77  commit_GB=   0.64  commit_runs=      24  avg_runs/alloc=   1.0
+64-256MB                     n=      3  reserve_GB=   0.33  commit_GB=   0.14  commit_runs=       3  avg_runs/alloc=   1.0
+>1GB                         n=      5  reserve_GB=  68.00  commit_GB=   0.00  commit_runs=      35  avg_runs/alloc=   7.0
+--- most common exact reserve sizes (private)
+   7173 x     16,192 KB   commit_GB=104.59
+    264 x      1,024 KB   commit_GB=0.02
+     41 x          4 KB   commit_GB=0.00
+     41 x      2,048 KB   commit_GB=0.01
+     35 x         64 KB   commit_GB=0.00
+     23 x         36 KB   commit_GB=0.00
+     16 x     32,768 KB   commit_GB=0.40
+     10 x        312 KB   commit_GB=0.00

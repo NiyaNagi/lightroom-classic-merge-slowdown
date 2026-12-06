@@ -1,0 +1,139 @@
+=== run2-periodic-1432 heap
+Heap totals for Lightroom.exe (59708)
+  Alloc#,   Alloc KB,     Out#,     Out KB, Realloc#, Extents KB, Out Ext KB, Heap Handle
+ 1115422,  6248339.7,   234154,   205107.6,     1326,        0.0,        0.0, TOTAL
+ 1028124,  6230838.4,   233994,   204895.4,     1208,        0.0,        0.0, 0x180000
+   86759,    16496.7,       54,      171.0,      118,        0.0,        0.0, 0x46f70000
+     534,     1004.4,      105,       41.1,        0,        0.0,        0.0, 0x2830000
+       5,        0.2,        1,        0.0,        0,        0.0,        0.0, 0x11000000
+=== run2-periodic-1432 profile: modules by exclusive hits
+module name | hits | percent | size | timedatestamp
+CameraRaw.dll | 67453 | 71.05% | 0x0a1e4000 | 0x6b06d11d
+vcruntime140.dll | 13086 | 13.78% | 0x0002c000 | 0xc35ddc74
+ntkrnlmp.exe | 7316 | 7.71% | 0x01045000 | 0x13a34014
+ucrtbase.dll | 2940 | 3.10% | 0x00100000 | 0x2bd748bf
+ntdll.dll | 1977 | 2.08% | 0x001f9000 | 0x615463a9
+AgKernel.dll | 1183 | 1.25% | 0x000b4000 | 0x6b06cee7
+msvcp140.dll | 198 | 0.21% | 0x0009d000 | 0x38eb906f
+wichitafoundation.dll | 146 | 0.15% | 0x00426000 | 0x6b06d01b
+rcraid.sys | 115 | 0.12% | 0x0062d000 | 0x62ab996a
+=== run2-periodic-1432 profile: functions by exclusive hits
+function name | exclusivehits | totalpercent | inclusivehits | base
+CameraRaw.dll!***unknown*** | 67453 | 71.05% | 90797 | 0x00000000
+vcruntime140.dll!***unknown*** | 13086 | 13.78% | 13933 | 0x00000000
+ntkrnlmp.exe!***unknown*** | 7316 | 7.71% | 7711 | 0x00000000
+ucrtbase.dll!***unknown*** | 2940 | 3.10% | 6813 | 0x00000000
+ntdll.dll!***unknown*** | 1977 | 2.08% | 93588 | 0x00000000
+AgKernel.dll!***unknown*** | 1183 | 1.25% | 22976 | 0x00000000
+msvcp140.dll!***unknown*** | 198 | 0.21% | 866 | 0x00000000
+wichitafoundation.dll!***unknown*** | 146 | 0.15% | 733 | 0x00000000
+rcraid.sys!***unknown*** | 115 | 0.12% | 182 | 0x00000000
+MFC140U.DLL!***unknown*** | 78 | 0.08% | 1394 | 0x00000000
+***unknown***!***unknown*** | 56 | 0.06% | 74 | 0x00000000
+storahci.sys!***unknown*** | 45 | 0.05% | 49 | 0x00000000
+rcbottom.sys!***unknown*** | 32 | 0.03% | 89 | 0x00000000
+=== run2-periodic-1432 cswitch: functions by exclusive hits
+function name | exclusivehits | totalpercent | inclusivehits | base
+ntkrnlmp.exe!***unknown*** | 89848 | 100.00% | 89848 | 0x00000000
+=== run2-periodic-1432 cswitch: functions by uni-inclusive hits
+function name | inclusivehits | totalpercent | exclusivehits | base
+ntkrnlmp.exe!***unknown*** | 89848 | 100.00% | 89848 | 0x00000000
+ntdll.dll!***unknown*** | 89748 | 99.89% | 0 | 0x00000000
+kernel32.dll!***unknown*** | 89505 | 99.62% | 0 | 0x00000000
+CameraRaw.dll!***unknown*** | 75667 | 84.22% | 0 | 0x00000000
+substrate.dll!***unknown*** | 25194 | 28.04% | 0 | 0x00000000
+AgKernel.dll!***unknown*** | 22471 | 25.01% | 0 | 0x00000000
+msvcp140.dll!***unknown*** | 20516 | 22.83% | 0 | 0x00000000
+MFC140U.DLL!***unknown*** | 7070 | 7.87% | 0 | 0x00000000
+Lightroom.exe!***unknown*** | 7045 | 7.84% | 0 | 0x00000000
+Win32u.DLL!***unknown*** | 6639 | 7.39% | 0 | 0x00000000
+win32k.sys!***unknown*** | 6639 | 7.39% | 0 | 0x00000000
+win32kfull.sys!***unknown*** | 6636 | 7.39% | 0 | 0x00000000
+win32kbase.sys!***unknown*** | 5728 | 6.38% | 0 | 0x00000000
+vcruntime140.dll!***unknown*** | 5711 | 6.36% | 0 | 0x00000000
+user32.dll!***unknown*** | 4567 | 5.08% | 0 | 0x00000000
+ucrtbase.dll!***unknown*** | 3821 | 4.25% | 0 | 0x00000000
+Kernelbase.dll!***unknown*** | 1786 | 1.99% | 0 | 0x00000000
+ui.dll!***unknown*** | 1630 | 1.81% | 0 | 0x00000000
+fltMgr.sys!***unknown*** | 591 | 0.66% | 0 | 0x00000000
+wichitafoundation.dll!***unknown*** | 572 | 0.64% | 0 | 0x00000000
+ntfs.sys!***unknown*** | 558 | 0.62% | 0 | 0x00000000
+=== run2-periodic-1432 hardfault (Lightroom lines)
+lines=639
+        6,        98304,    Lightroom.exe (59708), "C:\pagefile.sys"
+       49,       610304,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\CameraRaw.dll"
+        1,         4096,    Lightroom.exe (59708), "C:\$Extend\$UsnJrnl:$J"
+       17,       217088,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\AdobeGrowthSDK.dll"
+       13,       167936,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\dunamis-ingest.dll"
+        8,       122880,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\libcrypto-3-x64.dll"
+=== run2-fast-1301 heap
+Heap totals for Lightroom.exe (59708)
+  Alloc#,   Alloc KB,     Out#,     Out KB, Realloc#, Extents KB, Out Ext KB, Heap Handle
+ 2740149, 20239768.7,   322345,   406186.7,     8331,        0.0,        0.0, TOTAL
+ 2582666, 20176734.4,   321904,   405336.2,     6682,        0.0,        0.0, 0x180000
+   61284,    18982.0,      298,      769.2,     1232,        0.0,        0.0, 0x46f70000
+   86083,    40300.0,       61,       44.8,      413,        0.0,        0.0, 0xa60000
+    9897,     3717.8,       82,       36.4,        0,        0.0,        0.0, 0x2830000
+       1,        0.6,        0,        0.0,        0,        0.0,        0.0, 0x10000
+=== run2-fast-1301 profile: modules by exclusive hits
+module name | hits | percent | size | timedatestamp
+CameraRaw.dll | 61567 | 64.41% | 0x0a1e4000 | 0x6b06d11d
+vcruntime140.dll | 11554 | 12.09% | 0x0002c000 | 0xc35ddc74
+ntkrnlmp.exe | 10832 | 11.33% | 0x01045000 | 0x13a34014
+ntdll.dll | 2744 | 2.87% | 0x001f9000 | 0x615463a9
+AgKernel.dll | 2713 | 2.84% | 0x000b4000 | 0x6b06cee7
+ucrtbase.dll | 2347 | 2.46% | 0x00100000 | 0x2bd748bf
+MFC140U.DLL | 902 | 0.94% | 0x0055c000 | 0x442cba30
+win32kfull.sys | 499 | 0.52% | 0x003be000 | 0x9b3415fa
+win32kbase.sys | 381 | 0.40% | 0x002d8000 | 0x12168da5
+=== run2-fast-1301 profile: functions by exclusive hits
+function name | exclusivehits | totalpercent | inclusivehits | base
+CameraRaw.dll!***unknown*** | 61567 | 64.41% | 85380 | 0x00000000
+vcruntime140.dll!***unknown*** | 11554 | 12.09% | 14019 | 0x00000000
+ntkrnlmp.exe!***unknown*** | 10832 | 11.33% | 14079 | 0x00000000
+ntdll.dll!***unknown*** | 2744 | 2.87% | 94394 | 0x00000000
+AgKernel.dll!***unknown*** | 2713 | 2.84% | 22981 | 0x00000000
+ucrtbase.dll!***unknown*** | 2347 | 2.46% | 8257 | 0x00000000
+MFC140U.DLL!***unknown*** | 902 | 0.94% | 6959 | 0x00000000
+win32kfull.sys!***unknown*** | 499 | 0.52% | 4950 | 0x00000000
+win32kbase.sys!***unknown*** | 381 | 0.40% | 2084 | 0x00000000
+user32.dll!***unknown*** | 255 | 0.27% | 5596 | 0x00000000
+***unknown***!***unknown*** | 219 | 0.23% | 250 | 0x00000000
+wichitafoundation.dll!***unknown*** | 200 | 0.21% | 503 | 0x00000000
+msvcp140.dll!***unknown*** | 170 | 0.18% | 409 | 0x00000000
+=== run2-fast-1301 cswitch: functions by exclusive hits
+function name | exclusivehits | totalpercent | inclusivehits | base
+ntkrnlmp.exe!***unknown*** | 116830 | 100.00% | 116830 | 0x00000000
+=== run2-fast-1301 cswitch: functions by uni-inclusive hits
+function name | inclusivehits | totalpercent | exclusivehits | base
+ntkrnlmp.exe!***unknown*** | 116830 | 100.00% | 116830 | 0x00000000
+ntdll.dll!***unknown*** | 116784 | 99.96% | 0 | 0x00000000
+kernel32.dll!***unknown*** | 107068 | 91.64% | 0 | 0x00000000
+win32k.sys!***unknown*** | 60813 | 52.05% | 0 | 0x00000000
+MFC140U.DLL!***unknown*** | 60803 | 52.04% | 0 | 0x00000000
+Win32u.DLL!***unknown*** | 60783 | 52.03% | 0 | 0x00000000
+win32kbase.sys!***unknown*** | 57127 | 48.90% | 0 | 0x00000000
+user32.dll!***unknown*** | 56672 | 48.51% | 0 | 0x00000000
+win32kfull.sys!***unknown*** | 55431 | 47.45% | 0 | 0x00000000
+Lightroom.exe!***unknown*** | 52530 | 44.96% | 0 | 0x00000000
+CameraRaw.dll!***unknown*** | 51113 | 43.75% | 0 | 0x00000000
+substrate.dll!***unknown*** | 34273 | 29.34% | 0 | 0x00000000
+ui.dll!***unknown*** | 29858 | 25.56% | 0 | 0x00000000
+AgKernel.dll!***unknown*** | 29005 | 24.83% | 0 | 0x00000000
+comctl32.DLL!***unknown*** | 19135 | 16.38% | 0 | 0x00000000
+ucrtbase.dll!***unknown*** | 7121 | 6.10% | 0 | 0x00000000
+vcruntime140.dll!***unknown*** | 4078 | 3.49% | 0 | 0x00000000
+msvcp140.dll!***unknown*** | 3062 | 2.62% | 0 | 0x00000000
+Kernelbase.dll!***unknown*** | 2349 | 2.01% | 0 | 0x00000000
+UxTheme.dll!***unknown*** | 2111 | 1.81% | 0 | 0x00000000
+d2d1.dll!***unknown*** | 1997 | 1.71% | 0 | 0x00000000
+=== run2-fast-1301 hardfault (Lightroom lines)
+lines=813
+        1,         4096,    Lightroom.exe (59708), "C:\$Mft"
+        3,        47104,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\tether_toolkit.dll"
+        1,        32768,    Lightroom.exe (59708), "%USERPROFILE%\AppData\Local\Temp\Adobe\com.adobe.dunamis\dunamis-2026-12-06_20-55-11.log"
+        2,        32768,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\AdobeGrowthSDK.dll"
+        2,        31232,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\chrome_elf.dll"
+        2,        28672,    Lightroom.exe (59708), "C:\Program Files\Adobe\Adobe Lightroom Classic (Prerelease)\CameraRaw.dll"
+
+[exited with code 0]

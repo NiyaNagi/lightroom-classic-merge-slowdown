@@ -1,0 +1,48 @@
+hot threads (ms CPU in 3 s): 65016=1484 61232=734 38304=641 47640=547 29580=516 67764=391 30976=344 61532=328
+samples=320 errors=0
+--- top frame (what the thread is doing at the instant of the sample)
+  240  ntdll.dll!NtWaitForAlertByThreadId
+   20  ntdll.dll!RtlAllocateHeap
+   18  ntdll.dll!RtlGetFullPathName_UstrEx
+   15  win32u.dll!NtUserMsgWaitForMultipleObjectsEx
+   13  ntdll.dll!NtQueryFullAttributesFile
+    4  AgKernel.dll!luaopen_string
+    3  AgKernel.dll!lua_resume
+    2  AgKernel.dll!lua_next
+    1  ntdll.dll!ZwFlushBuffersFile
+    1  AgKernel.dll!lua_getstack
+--- system-frame prefix (lock / wait type)
+   91  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlEnterCriticalSection < ntdll.dll!RtlEnterCriticalSection < ntdll.dll!RtlAllocateHeap < ntdll.dll!RtlAllocateHeap < ucrtbase.dll!malloc_base
+   76  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlWaitOnAddress < ntdll.dll!RtlEnterCriticalSection < ntdll.dll!RtlEnterCriticalSection < ntdll.dll!RtlGetCurrentServiceSessionId < ntdll.dll!RtlGetCurrentServiceSessionId < ntdll.dll!RtlFreeHeap < ucrtbase.dll!free_base
+   65  ntdll.dll!NtWaitForAlertByThreadId < ntdll.dll!RtlSleepConditionVariableCS < KERNELBASE.dll!SleepConditionVariableCS
+   19  ntdll.dll!RtlAllocateHeap < ntdll.dll!RtlAllocateHeap < ucrtbase.dll!malloc_base
+   16  ntdll.dll!RtlGetFullPathName_UstrEx < ntdll.dll!RtlGetFullPathName_UstrEx < ntdll.dll!RtlGetFullPathName_UstrEx < ntdll.dll!RtlGetFullPathName_UstrEx < ntdll.dll!RtlGetCurrentServiceSessionId < ntdll.dll!RtlGetCurrentServiceSessionId < ntdll.dll!RtlFreeHeap < ucrtbase.dll!free_base
+   13  ntdll.dll!NtQueryFullAttributesFile < KERNELBASE.dll!GetFileAttributesExW
+   12  win32u.dll!NtUserMsgWaitForMultipleObjectsEx < USER32.dll!MsgWaitForMultipleObjectsEx
+   11  
+--- first 3 non-system frames (who asked for the lock)
+   64  AgKernel.dll!AgTransitQueue_dequeueToLuaState+0x135 < AgKernel.dll!AgTransitCargo_pushTransitQueue+0x365 < AgKernel.dll!lua_getstack+0xcba
+   14  CameraRaw.dll!CWinHDCScope::GetDC+0x1c516d < CameraRaw.dll!CWinHDCScope::GetDC+0x1a1438 < CameraRaw.dll!CWinHDCScope::GetDC+0x1c3f35
+   13  substrate.dll!AgFileUtilsWin_ejectRemovableStorage+0xf5c < AgKernel.dll!lua_getstack+0xcba < AgKernel.dll!luaopen_table+0x3b44
+   13  substrate.dll!WaitMessageWhileHandlingMainThreadAction+0x56 < Lightroom.exe!GetAppInstance+0x118f < mfc140u.dll+0x274406
+   13  CameraRaw.dll!CWinHDCScope::GetDC+0x1c516d < CameraRaw.dll!CWinHDCScope::GetDC+0x288f2b < CameraRaw.dll!CWinHDCScope::GetDC+0x1f632c
+    7  CameraRaw.dll!CWinHDCScope::GetDC+0x1c516d < CameraRaw.dll!CWinHDCScope::GetDC+0x288f2b < CameraRaw.dll!CWinHDCScope::GetDC+0x1f64fc
+    7  CameraRaw.dll!AgRedeye_load+0xd9b < CameraRaw.dll!CWinHDCScope::GetDC+0x42ee72 < CameraRaw.dll!CWinHDCScope::GetDC+0x4323c8
+    7  CameraRaw.dll!CWinHDCScope::GetDC+0x1c516d < CameraRaw.dll!CWinHDCScope::GetDC+0x288f2b < CameraRaw.dll!CWinHDCScope::GetDC+0x1f640d
+    5  CameraRaw.dll!CWinHDCScope::GetDC+0x1c5208 < CameraRaw.dll!CWinHDCScope::GetDC+0x1f149a < CameraRaw.dll!CWinHDCScope::GetDC+0x1ed7da
+    5  CameraRaw.dll!CWinHDCScope::GetDC+0x266e1a < CameraRaw.dll!CWinHDCScope::GetDC+0x26c5e0 < CameraRaw.dll!CWinHDCScope::GetDC+0x1c3f8b
+    4  CameraRaw.dll!CWinHDCScope::GetDC+0x42fcd1 < CameraRaw.dll!CWinHDCScope::GetDC+0x4323c8 < CameraRaw.dll!CWinHDCScope::GetDC+0x432f9d
+    4  CameraRaw.dll!CWinHDCScope::GetDC+0x1c5208 < CameraRaw.dll!CWinHDCScope::GetDC+0x3517ce < CameraRaw.dll!CWinHDCScope::GetDC+0x374600
+    4  CameraRaw.dll!CWinHDCScope::GetDC+0x1c5208 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ab8d9 < CameraRaw.dll!CWinHDCScope::GetDC+0x3ab480
+    4  CameraRaw.dll!AgRedeye_load+0xd9b < CameraRaw.dll!CWinHDCScope::GetDC+0x5168 < CameraRaw.dll!CWinHDCScope::GetDC+0x260d2c
+--- module chain, top to bottom (collapsed)
+  160  ntdll.dll < ucrtbase.dll < CameraRaw.dll < ntdll.dll < KERNEL32.DLL < ntdll.dll
+   63  ntdll.dll < KERNELBASE.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   24  ntdll.dll < ucrtbase.dll < CameraRaw.dll
+   16  ntdll.dll < ucrtbase.dll < CameraRaw.dll < AgKernel.dll
+   13  ntdll.dll < KERNELBASE.dll < substrate.dll < AgKernel.dll < substrate.dll < KERNEL32.DLL < ntdll.dll
+   12  win32u.dll < USER32.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    7  AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe < KERNEL32.DLL < ntdll.dll
+    5  ntdll.dll < ucrtbase.dll < AgKernel.dll
+    3  ntdll.dll < ucrtbase.dll < AgKernel.dll < substrate.dll < AgKernel.dll < substrate.dll < AgKernel.dll
+    2  ntdll.dll < ucrtbase.dll < CRClient.dll < Lightroom.exe < AgKernel.dll < substrate.dll < Lightroom.exe < mfc140u.dll < Lightroom.exe
