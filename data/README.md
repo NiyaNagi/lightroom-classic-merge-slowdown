@@ -37,6 +37,17 @@ Run 1 only:
 - `stacks/stall-allthreads-<time>.txt`: stacks of every Lightroom thread while the merge task was stalled.
 - `stall-waiting-threads.txt`: threads waiting inside `CameraRaw.dll` during the stall, from a non-invasive debugger attach.
 
+## Known quirks in these files
+
+- **Timeline rows right after a snapshot.** The monitor pauses for about 20 to 40 seconds while it takes a snapshot. The first row after the pause divides the work of that longer interval by the normal 10 seconds, so its `cores`, `read_mbps` and `write_mbps` are too high. Ignore rows that show more than 32 cores.
+- **Bucket label in the memory layout.** The 16,192 KB NT heap segments are 15.8 MB, so they are counted in the `2-16MB` bucket, not in the bucket labelled `16-17MB (heap segment size)`. The list of exact sizes below the buckets shows them correctly.
+- **Symbol names.** Only exported symbols were available for the first stack samples, so some `ntdll` frames carry the name of the nearest export.
+- **ETW capture length.** Each capture ran the kernel trace for 15 seconds. The heap trace inside it ran for about 6 to 10 seconds; the exact length was not recorded, so allocation rates per second are approximate.
+
+## Figures in the report with no file here
+
+These were read live during the session: the scratch file sizes and the 870 GB of orphaned files in `%TEMP%`, the antivirus CPU share, the per-process CPU of other jobs, the heap signatures (35 of 36 heaps), Lightroom's total bytes written, and the values from Lightroom's Help > System Info.
+
 ## Not included
 
 The raw ETW traces (four files, 13 GB) and the process dump from the stall are not in the repository. They are large and contain file names from the whole machine.
