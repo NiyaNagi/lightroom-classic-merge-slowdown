@@ -2,6 +2,8 @@
 
 Measured 6 December 2026 on Lightroom Classic 16.1 Prerelease, Windows 10 22H2.
 
+A note on how this was made: I did this investigation together with Claude, Anthropic's AI assistant. Claude ran the measurements on my machine, analysed the traces and wrote this report with me. The data and scripts are linked at the end so anyone can check the work.
+
 ## Summary
 
 Long batches of panorama and HDR merges in Lightroom Classic on Windows slow down until Lightroom uses about one CPU core, because Camera Raw's worker threads queue on the lock of the Windows process heap. Switching `Lightroom.exe` to the Windows Segment Heap with one registry value removed that contention on my machine.
